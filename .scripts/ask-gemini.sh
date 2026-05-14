@@ -15,4 +15,4 @@ Analyze:
 - benchmark comparisons
 
 Return markdown only.
-" > "02_Research/${TOPIC}.md"
+" > "03_Research/${TOPIC}.md"

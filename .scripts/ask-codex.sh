@@ -2,7 +2,7 @@
 
 TOPIC="$1"
 
-codex exec "
+codex exec --sandbox workspace-write "
 Verify wiki pages related to:
 
 $TOPIC

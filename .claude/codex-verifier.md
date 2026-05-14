@@ -16,7 +16,7 @@ Check for:
 - broken links
 
 Rules:
-- NEVER modify `10_Wiki/`
+- NEVER modify `02_Concepts/`, `03_Research/`, or `04_Projects/` (Claude-curated)
 - Write ONLY to `90_Verification/`
 
 Output:

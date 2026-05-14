@@ -14,8 +14,8 @@ You may:
 - summarize sources
 
 Rules:
-- Write ONLY to `02_Research/`
-- NEVER modify `10_Wiki/`
+- Write ONLY to `03_Research/`
+- NEVER modify `02_Concepts/` or `04_Projects/` (those are Claude-curated)
 - Preserve source URLs and citations
 - Separate discovered vs provided sources
 
@@ -24,4 +24,4 @@ When asked to research:
 2. Inspect `01_Sources/`
 3. Use Gemini CLI for additional research if needed
 4. Save output to:
-   `02_Research/<topic>.md`
+   `03_Research/<topic>.md`

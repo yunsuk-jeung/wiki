@@ -1,0 +1,104 @@
+# Log
+
+Append-only chronological record of wiki operations.
+
+## Entry Format
+
+```text
+## [YYYY-MM-DD] type | title
+
+- Action:
+- Sources:
+- Pages changed:
+- Verification:
+- Notes:
+```
+
+---
+
+## [2026-05-13] research | Gaussian Splatting Deblurring
+
+- Action: Created initial research synthesis on 3DGS deblurring (motion + defocus blur).
+  Web research via WebSearch/WebFetch (Gemini CLI unavailable). 6-category taxonomy:
+  per-Gaussian MLP, physical trajectory + BA, thin-lens defocus, event/diffusion prior,
+  dynamic, recent late-2025.
+- Sources: 15+ papers cross-checked — Deblurring 3DGS (ECCV'24), BAD-Gaussians, DeblurGS,
+  DOF-GS (CVPR'25), DiET-GS (CVPR'25), BARD-GS (CVPR'25), Deblur4DGS, GeMS, BSGS,
+  GS-MSDR, Unified 3DGS, Light 'em Up, DTGS.
+- Pages changed:
+  - new: `02_Research/Claude/Gaussian-Splatting-Deblurring.md`
+  - new: `90_Verification/Gaussian-Splatting-Deblurring-verification.md`
+  - updated: `.scripts/ask-codex.sh` (added `--sandbox workspace-write`)
+  - updated: `.claude/settings.local.json` (allow WebSearch / WebFetch)
+- Verification: Codex (codex-cli 0.130.0, gpt-5.5) — flagged overstated "first/real-time"
+  claims, weak citations (Deblur-GS, DiET-GS, DoF-Gaussian), unresolved wikilinks.
+  Fixes applied v2.
+- Notes: Codex CLI upgraded from 0.118.0 → 0.130.0 mid-task to support gpt-5.5.
+
+## [2026-05-14] research | Gaussian Splatting Robust Input
+
+- Action: Created second research synthesis covering (A) moderate-FoV / RealSense-class
+  robot trajectory scenarios and (B) low-quality input (low-light/RAW/HDR, noise,
+  super-resolution, distractor). Excludes blur (handled separately).
+- Sources: ~30 papers — MonoGS, SplaTAM, GS-ICP, Photo-SLAM, RTG-SLAM, Splat-SLAM,
+  CaRtGS, MGSO, LEGS, RT-GuIDE, FSGS, Depth-Regularized GS, InstantSplat, SPC-GS,
+  LM-Gaussian, DN-Splatter, ProSplat, Splat-Nav, LE3D (NeurIPS'24), HDRSplat (BMVC'24),
+  GaussHDR, LL-Gaussian (ACM MM'25), Robust GS, SpotLessSplats, DenoiseSplat, DualSplat,
+  SRGS, SuperGS, GaussianSR-2D (AAAI'25), GaussianSR-3D, SplatSuRe.
+- Pages changed:
+  - new: `02_Research/Claude/Gaussian-Splatting-Robust-Input.md`
+  - new: `90_Verification/Gaussian-Splatting-Robust-Input-verification.md`
+- Verification: **Claude self-verification (Codex fallback)** — Codex hit usage limit
+  mid-task. Fallback policy added to `CLAUDE.md` (System Roles > Codex; Verification
+  Rules > Fallback). Self-verification cross-checked arXiv IDs / venues / authors via
+  WebSearch. Fixes applied v2 (venues, author names, baseline vs FoV correction,
+  GaussianSR-2D/3D disambiguation, Pennybot questions split).
+
+## [2026-05-14] policy | Codex fallback to Claude self-verify
+
+- Action: Added explicit fallback policy so missing/limited Codex never causes silent
+  skipping of verification. Claude runs the same checklist and writes to the same
+  `90_Verification/` path with `verifier: Claude (Codex fallback)`.
+- Pages changed:
+  - updated: `CLAUDE.md` (System Roles > Codex, Verification Rules > Fallback)
+  - new: `~/.claude/projects/.../memory/feedback_codex_fallback.md` + `MEMORY.md`
+- Notes: Status of self-verified pages is `reviewed`, not `verified` (verified reserved
+  for actual Codex / trusted external verification).
+
+## [2026-05-14] stubs | Concepts and Project stubs
+
+- Action: Created stub pages for high-traffic wikilinks referenced from the two
+  research syntheses.
+- Pages changed:
+  - new: `02_Concepts/3D Gaussian Splatting.md`
+  - new: `02_Concepts/SLAM.md`
+  - new: `04_Projects/Pennybot/bear_vslam.md`
+  - updated: `INDEX.md` (added Concepts / Research / Projects / Verification sections
+    + Known Inconsistencies note)
+- Notes: `02_Concepts/` and `04_Projects/` follow current CLAUDE.md structure.
+  Existing `02_Research/` and `10_Wiki/` are leftover from older structure; needs
+  reconciliation (see INDEX.md > Known Inconsistencies).
+
+## [2026-05-14] migration | Align disk with CLAUDE.md directory structure
+
+- Action: Brought on-disk layout in line with CLAUDE.md (`02_Concepts/`,
+  `03_Research/`, `04_Projects/`, `05_Meta/`). Resolves the "Known Inconsistencies"
+  flagged in the prior stub entry.
+- Pages changed:
+  - moved: `02_Research/` → `03_Research/` (contains `Claude/` and `Gemini/` subdirs;
+    files inside unchanged in content)
+  - removed: empty `10_Wiki/{Concepts,Papers,People,Projects,Topics}/` and `10_Wiki/`
+  - new: `05_Meta/` (placeholder, empty)
+  - updated: `INDEX.md` (Research path → `03_Research/Claude/`, removed Known
+    Inconsistencies, added Meta section)
+  - updated: `.scripts/ask-gemini.sh` (output path `02_Research/` → `03_Research/`)
+  - updated: `.claude/gemini-researcher.md` (write target updated; `10_Wiki/` mention
+    replaced with current Claude-curated dirs)
+  - updated: `90_Verification/Gaussian-Splatting-Deblurring-verification.md`
+    (`target` / `Scope` paths)
+  - updated: `90_Verification/Gaussian-Splatting-Robust-Input-verification.md`
+    (`target` / `Scope` paths)
+- Notes: Historical log entries from 5/13 and earlier 5/14 still reference
+  `02_Research/...` — those are accurate at the time of the action per
+  CLAUDE.md "Never rewrite previous logs" rule; do not retroactively rewrite.
+  Future references should use the new paths.
