@@ -79,6 +79,26 @@ Append-only chronological record of wiki operations.
   Existing `02_Research/` and `10_Wiki/` are leftover from older structure; needs
   reconciliation (see INDEX.md > Known Inconsistencies).
 
+## [2026-05-14] research | 3DGS SLAM Loop Closure
+
+- Action: Research synthesis on how loop closing is handled in 3D Gaussian
+  Splatting SLAM systems. 4-갈래 taxonomy: (1) submap + rigid PGO, (2) deformable
+  global map, (3) anchor-frame per-Gaussian, (4) multi-agent / collaborative.
+- Sources: ~12 papers — LoopSplat (3DV'25 Oral), Splat-SLAM (CVPRW'25), GLC-SLAM,
+  Robust GS-SLAM by Loop Closure (2409.20111), GRAND-SLAM, MAC-Ego3D, MAGiC-SLAM,
+  HAMMER, MAGS-SLAM, Collaborative SLAM Survey (2510.23988), MDPI Dynamic SLAM,
+  IEEE 10907594.
+- Pages changed:
+  - new: `03_Research/Claude/Gaussian-Splatting-SLAM-Loop-Closure.md`
+  - new: `90_Verification/Gaussian-Splatting-SLAM-Loop-Closure-verification.md`
+  - updated: `INDEX.md` (Research + Verification sections)
+- Verification: **Claude self-verification (Codex fallback)** — Codex still over
+  limit. Cross-checked 9 arXiv IDs + venues (LoopSplat 3DV'25 Oral, Splat-SLAM
+  CVPRW'25 VOCVALC, etc.) via WebSearch. Flagged MDPI 2026 Dynamic SLAM and
+  IEEE 10907594 as UNVERIFIED; HAMMER cited via survey only. Fixes applied v2
+  (overstatement softening, category 3 spectrum note, UNVERIFIED labels,
+  GRAND-SLAM cross-listed in multi-agent section).
+
 ## [2026-05-14] cleanup | Remove company/product-specific scope from vault
 
 - Action: User clarified that this wiki is general-knowledge only — Pennybot /

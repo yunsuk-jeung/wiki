@@ -15,6 +15,7 @@
 
 - [[Gaussian-Splatting-Deblurring]] — motion/defocus blur 입력에서 sharp 3DGS 복원
 - [[Gaussian-Splatting-Robust-Input]] — moderate FoV (D455급) + 저조도 / 노이즈 / 저해상도 입력 대응
+- [[Gaussian-Splatting-SLAM-Loop-Closure]] — 3DGS-SLAM에서 loop closure와 글로벌 일관성
 
 ## Projects (`04_Projects/`)
 
@@ -24,6 +25,7 @@
 
 - [[Gaussian-Splatting-Deblurring-verification]] — Codex 검증 (2026-05-13)
 - [[Gaussian-Splatting-Robust-Input-verification]] — Claude self-verification (Codex fallback, 2026-05-14)
+- [[Gaussian-Splatting-SLAM-Loop-Closure-verification]] — Claude self-verification (Codex fallback, 2026-05-14)
 
 ## Meta (`05_Meta/`)
 
