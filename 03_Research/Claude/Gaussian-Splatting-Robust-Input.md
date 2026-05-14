@@ -224,9 +224,6 @@ LR 입력에서 HR novel view를 합성하거나, training 이미지가 LR이어
 - RAW 캡처가 불가능한 운영 환경에서, sRGB + LL-Gaussian 같은
   enhancement-during-training 방식이 RAW 기반 LE3D/HDRSplat의 차선책으로 충분한가?
 
-> **Pennybot 응용 관점의 추가 질문**은 별도 `04_Projects/Pennybot/` 페이지로 분리 예정
-> (현재 미생성). 본 페이지는 vault-level survey로 유지.
-
 ---
 
 ## Sources
@@ -332,7 +329,6 @@ LR 입력에서 HR novel view를 합성하거나, training 이미지가 LR이어
 
 - [[Gaussian-Splatting-Deblurring]] — motion/defocus blur 전용 (별도 문서)
 - [[3D Gaussian Splatting]] — 기본 표현
-- [[bear_vslam]] — Pennybot SLAM 모듈 (응용 컨텍스트)
 - [[SLAM]] · [[RGB-D]] · [[RealSense]]
 
 ---
@@ -356,10 +352,12 @@ Claude self-verification 완료 (Codex fallback, 2026-05-14) →
 - ORB-SLAM3 mention 제거, Photo-SLAM은 "ORB feature tracking + 3DGS mapping" 명시
 - GaussianSR 동명이인 논문 → GaussianSR-2D / GaussianSR-3D로 명시 분리
 - Distractor vs 픽셀 노이즈 행을 Comparison Table에서 분리
-- Pennybot-특화 질문 분리 노트 추가
+
+**적용된 수정 (v3, 2026-05-14)**:
+- 회사/제품 특화 컨텍스트(Pennybot, bear_vslam) 전면 제거 — 본 vault는
+  general knowledge 전용. 관련 stub `04_Projects/Pennybot/`도 삭제.
 
 **남은 한계**:
-- `[[...]]` 위키링크 다수 미해결 (vault에 매칭 페이지 없음). 우선순위 stub 생성 권장:
-  [[3D Gaussian Splatting]], [[SLAM]], [[bear_vslam]], [[RealSense]].
+- `[[...]]` 위키링크 일부 미해결 (`[[RGB-D]]`, `[[RealSense]]` 등). 추후 stub 생성.
 - 정량 비교(PSNR/LPIPS/training time)는 원논문 표 직접 확인 아닌 abstract/문서 기준.
 - Codex 정식 검증은 한도 리셋 후 별도로 한 번 더 돌리면 신뢰도↑.

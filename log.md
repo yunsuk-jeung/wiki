@@ -79,6 +79,24 @@ Append-only chronological record of wiki operations.
   Existing `02_Research/` and `10_Wiki/` are leftover from older structure; needs
   reconciliation (see INDEX.md > Known Inconsistencies).
 
+## [2026-05-14] cleanup | Remove company/product-specific scope from vault
+
+- Action: User clarified that this wiki is general-knowledge only — Pennybot /
+  bear_vslam / Bear Robotics-specific references were not requested and should
+  not be in the vault. Removed all such content.
+- Pages changed:
+  - removed: `04_Projects/Pennybot/bear_vslam.md` and `04_Projects/Pennybot/` dir
+  - updated: `02_Concepts/3D Gaussian Splatting.md` (dropped bear_vslam Related link)
+  - updated: `02_Concepts/SLAM.md` (dropped bear_vslam Related link)
+  - updated: `03_Research/Claude/Gaussian-Splatting-Robust-Input.md` (removed
+    Pennybot-split note in Open Questions, removed bear_vslam from Related,
+    added v3 verification note about scope cleanup)
+  - updated: `INDEX.md` (Projects section → empty, with scope note)
+- Notes: `90_Verification/Gaussian-Splatting-Robust-Input-verification.md` was
+  left untouched — its Codex-suggested "move to `04_Projects/Pennybot/`"
+  recommendation is now obsolete but historically accurate at verification
+  time. Memory updated with the general-knowledge-only preference.
+
 ## [2026-05-14] migration | Align disk with CLAUDE.md directory structure
 
 - Action: Brought on-disk layout in line with CLAUDE.md (`02_Concepts/`,

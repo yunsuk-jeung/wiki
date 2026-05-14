@@ -54,7 +54,6 @@ aliases: [Simultaneous Localization and Mapping]
 
 - [[3D Gaussian Splatting]] — 신규 dense map representation
 - [[Gaussian-Splatting-Robust-Input]] — 3DGS SLAM 시스템 비교
-- [[bear_vslam]] — Pennybot 자체 VSLAM 모듈
 
 ## Sources
 

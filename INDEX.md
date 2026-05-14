@@ -18,7 +18,7 @@
 
 ## Projects (`04_Projects/`)
 
-- [[bear_vslam]] (Pennybot) — Bear Robotics 로봇 VSLAM 모듈
+- (비어있음 — 일반 지식 vault. 회사/제품 특화 페이지는 두지 않음.)
 
 ## Verification (`90_Verification/`)
 

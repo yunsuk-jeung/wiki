@@ -52,7 +52,6 @@ Gaussian을 split / clone / prune 한다.
 - [[Gaussian-Splatting-Deblurring]] — motion/defocus blur 입력 대응
 - [[Gaussian-Splatting-Robust-Input]] — 화질 저하 / 로봇 trajectory 대응
 - [[SLAM]] — 3DGS 기반 dense SLAM (SplaTAM, MonoGS 등)
-- [[bear_vslam]] — Pennybot의 VSLAM 모듈 (응용 컨텍스트)
 
 ## Sources
 
