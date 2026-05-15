@@ -79,6 +79,26 @@ Append-only chronological record of wiki operations.
   Existing `02_Research/` and `10_Wiki/` are leftover from older structure; needs
   reconciliation (see INDEX.md > Known Inconsistencies).
 
+## [2026-05-14] research | 3DGS Resolution / Intrinsics / SR / SfM
+
+- Action: New research synthesis answering three follow-up questions on the SR
+  section of `Gaussian-Splatting-Robust-Input.md`: (1) intrinsic-aware SR/3DGS,
+  (2) geometry-aware SR, (3) does SR improve SfM?
+- Sources: Mip-Splatting (CVPR'24), Self-Calibrating GS (ICCV'25), TrackGS
+  (AAAI'26), SplatSuRe (CVPR'26), SRGS, SuperGS, SRSplat (AAAI'26), G3Splat,
+  DN-Splatter, Zhang/Nobuhara/Haris (JACIII'24), Task-Aware Preprocessing
+  (MDPI'26), MSM scaling-based matching, COLMAP / LightGlue / SuperPoint
+  background.
+- Pages changed:
+  - new: `03_Research/Claude/Gaussian-Splatting-Resolution-and-Intrinsics.md`
+  - new: `90_Verification/Gaussian-Splatting-Resolution-and-Intrinsics-verification.md`
+  - updated: `INDEX.md` (Research + Verification sections)
+- Verification: **Codex (gpt-5.5)** — limit had reset. Flagged stale citations:
+  arXiv 2502.19800 retitled to TrackGS (AAAI'26), SuperGS retitled, SRSplat is
+  AAAI 2026 not 2025, Zhang et al. has a JACIII 2024 journal version, MDPI
+  task-aware is 2026. Resolved cross-page SRGS sub-pixel contradiction with
+  Robust-Input. Fixes applied v2.
+
 ## [2026-05-14] research | 3DGS SLAM Loop Closure
 
 - Action: Research synthesis on how loop closing is handled in 3D Gaussian
