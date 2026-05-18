@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "03_Research/Claude/Gaussian-Splatting-Deblurring.md",
+                "file": "03_Research/Claude/Gaussian-Splatting-Point-Augmentation.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Gaussian-Splatting-Deblurring"
+              "title": "Gaussian-Splatting-Point-Augmentation"
             }
           }
         ]
@@ -78,7 +78,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 424.5
   },
   "right": {
     "id": "c86bd0bad2077f36",
@@ -185,25 +185,26 @@
   },
   "active": "99af6fba3f2880e2",
   "lastOpenFiles": [
-    "log.md.tmp.252965.565c2ab92dac",
-    "INDEX.md.tmp.252965.ee6fc94fc827",
-    "INDEX.md.tmp.252965.147d8bc0bd16",
-    "03_Research/Claude/Gaussian-Splatting-Point-Augmentation.md.tmp.252965.92fa8a41c870",
-    "03_Research/Claude/Gaussian-Splatting-Point-Augmentation.md.tmp.252965.ca6c845447b1",
-    "03_Research/Claude/Gaussian-Splatting-Point-Augmentation.md.tmp.252965.6d0dee90d58c",
-    "03_Research/Claude/Gaussian-Splatting-Point-Augmentation.md.tmp.252965.23a661c86f1b",
-    "03_Research/Claude/Gaussian-Splatting-Point-Augmentation.md.tmp.252965.6396faceebae",
-    "03_Research/Claude/Gaussian-Splatting-Point-Augmentation.md.tmp.252965.c1fc89119b84",
-    "03_Research/Claude/Gaussian-Splatting-Point-Augmentation.md.tmp.252965.ae4d6f895de9",
-    "03_Research/Claude/Gaussian-Splatting-Point-Augmentation.md.tmp.252965.072f3f689e28",
+    "log.md.tmp.252965.c2dac698e5fc",
+    "01_Sources/PDFs/2026_arXiv260320714.pdf",
+    "01_Sources/PDFs/2025_arXiv250410331.pdf",
+    "01_Sources/PDFs/2024_arXiv240716503.pdf",
+    "01_Sources/PDFs/2024_arXiv240302751.pdf",
+    "01_Sources/PDFs/2024_arXiv240918108.pdf",
+    "01_Sources/PDFs/2024_arXiv240913055.pdf",
+    "01_Sources/PDFs/2026_The_Role_and_Relationship_of_Initialization_and_Densification_in_3D_Gaussian_Splatting.pdf",
+    "01_Sources/PDFs/2025_LL-Gaussian_Low-Light_Scene_Reconstruction_and_Enhancement.pdf",
+    "01_Sources/PDFs/2024_LEGS_Language-Embedded_Gaussian_Splats.pdf",
+    "01_Sources/PDFs/2024_MGSO_Monocular_Real-time_Photometric_SLAM_with_Efficient_3D_Gaussian_Splatting.pdf",
+    "01_Sources/PDFs/INDEX.md",
+    "03_Research/Claude/Gaussian-Splatting-SLAM-Loop-Closure.md",
+    "03_Research/Claude/Gaussian-Splatting-Deblurring.md",
     "90_Verification/Gaussian-Splatting-Point-Augmentation-verification.md",
     "03_Research/Claude/Gaussian-Splatting-Point-Augmentation.md",
     "90_Verification/Gaussian-Splatting-Resolution-and-Intrinsics-verification.md",
     "03_Research/Claude/Gaussian-Splatting-Resolution-and-Intrinsics.md",
     "90_Verification/Gaussian-Splatting-SLAM-Loop-Closure-verification.md",
-    "03_Research/Claude/Gaussian-Splatting-SLAM-Loop-Closure.md",
     "03_Research/Claude/Gaussian-Splatting-Robust-Input.md",
-    "03_Research/Claude/Gaussian-Splatting-Deblurring.md",
     "90_Verification/Gaussian-Splatting-Deblurring-verification.md",
     "90_Verification/Gaussian-Splatting-Robust-Input-verification.md",
     "KV Cache.md",

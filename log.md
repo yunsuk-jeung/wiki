@@ -79,6 +79,31 @@ Append-only chronological record of wiki operations.
   Existing `02_Research/` and `10_Wiki/` are leftover from older structure; needs
   reconciliation (see INDEX.md > Known Inconsistencies).
 
+## [2026-05-18] tooling | Local PDF mirror via official open-access sources
+
+- Action: Added `.scripts/fetch-pdfs.py` (+ thin `.sh` wrapper) to download
+  PDFs cited in each research doc from official open-access sources only —
+  arXiv, CVF Open Access. (MDPI / AAAI parsers can be extended later.)
+  Filenames follow `YYYY_<sanitized title>.pdf`. Auto-generates
+  `01_Sources/PDFs/INDEX.md` and appends a `## Local PDFs` section to the
+  research doc with relative links.
+- Pages changed:
+  - new: `.scripts/fetch-pdfs.py`, `.scripts/fetch-pdfs.sh`
+  - new: `.scripts/rename-arxiv-placeholders.py` (one-off helper)
+  - new: `.gitignore` (excludes `01_Sources/PDFs/*.pdf`; INDEX kept)
+  - new: `01_Sources/PDFs/INDEX.md` (auto-generated)
+  - updated: each of the 5 research docs gets a `## Local PDFs` footer
+- Notes:
+  - Sci-Hub was explicitly NOT used. All ~58 PDFs come from arXiv pdf
+    endpoints and CVF Open Access — papers behind hard paywalls (e.g.
+    IEEE Xplore 10907594, Wiley CAVW) are left for manual addition and
+    logged in `01_Sources/PDFs/_unavailable.md`.
+  - PDFs themselves are gitignored — re-fetchable from official sources via
+    the script.
+  - arXiv API rate-limited some titles to placeholder names on first pass;
+    placeholders were renamed via `.scripts/rename-arxiv-placeholders.py`
+    (and a few manually).
+
 ## [2026-05-18] research | 3DGS Point / Point-Cloud Augmentation
 
 - Action: Research synthesis answering "are there cases where points are

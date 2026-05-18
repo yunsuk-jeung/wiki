@@ -1,0 +1,8 @@
+# Local PDF mirrors fetched by .scripts/fetch-pdfs.py — re-fetchable from
+# official open-access sources (arXiv / CVF / MDPI / AAAI), so keep out of git.
+# INDEX.md is tracked.
+01_Sources/PDFs/*.pdf
+
+# Python bytecode caches
+__pycache__/
+*.pyc
