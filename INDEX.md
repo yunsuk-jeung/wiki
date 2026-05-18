@@ -19,6 +19,7 @@
 - [[Gaussian-Splatting-Resolution-and-Intrinsics]] — 해상도/intrinsic/SR/SfM 간 결합
 - [[Gaussian-Splatting-Point-Augmentation]] — 초기 point cloud 및 가우시안 증강 / 대체
 - [[Gaussian-Splatting-vs-MP-SfM-Pipelines]] — MP-SfM + 3DGS vs VGGT/MASt3R/feed-forward 등 대안 비교
+- [[Gaussian-Splatting-Mesh-NVS-Dense-Init]] — Mesh + NVS 동시 개선용 dense init / mesh-aware GS variant 결정 매트릭스
 
 ## Projects (`04_Projects/`)
 
@@ -36,6 +37,7 @@
 - [[Gaussian-Splatting-Resolution-and-Intrinsics-verification]] — Codex 검증 (2026-05-14)
 - [[Gaussian-Splatting-Point-Augmentation-verification]] — Codex 검증 (2026-05-18)
 - [[Gaussian-Splatting-vs-MP-SfM-Pipelines-verification]] — Codex 검증 (2026-05-18)
+- [[Gaussian-Splatting-Mesh-NVS-Dense-Init-verification]] — Codex 검증 (2026-05-18)
 
 ## Meta (`05_Meta/`)
 

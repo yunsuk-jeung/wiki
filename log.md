@@ -79,6 +79,45 @@ Append-only chronological record of wiki operations.
   Existing `02_Research/` and `10_Wiki/` are leftover from older structure; needs
   reconciliation (see INDEX.md > Known Inconsistencies).
 
+## [2026-05-18] research | Mesh + NVS joint improvement — dense init & MP-SfM scenarios
+
+- Question: pointcloud를 dense하게 만들면 GS+mesh 둘 다 좋아지나? MP-SfM 후
+  augment 시나리오 분석.
+- Key findings:
+  - arXiv:2603.20714 — naive dense init은 NVS에서 underutilized.
+  - Sparse2DGS (Wu CVPR'25) — MVS dense init이 DTU mesh CD를 2DGS 2.81 → 1.13
+    으로 2.5× 개선 (mesh에서는 dense+clean이 명확히 효과).
+  - Mesh+NVS 둘 다 원하면 mesh-aware GS variant (DN-Splatter, 2DGS, SuGaR,
+    2D-SuGaR, Sparse2DGS) 필수.
+- 권장 시나리오 (Claude 합성, untested hypothesis):
+  - A: MP-SfM → MS-GS식 mono-depth augment → DN-Splatter
+  - B: MP-SfM → MVS dense → Sparse2DGS (mesh 극대화)
+  - C: MP-SfM → DUSt3R/VGGT → 2DGS / 2D-SuGaR (속도)
+  - D: MP-SfM → EAP-GS selective → DN-Splatter (메모리 절약)
+- Pages changed:
+  - new: `03_Research/Claude/Gaussian-Splatting-Mesh-NVS-Dense-Init.md`
+  - new: `90_Verification/Gaussian-Splatting-Mesh-NVS-Dense-Init-verification.md`
+  - new: 2 paper notes (Sparse2DGS Wu CVPR'25, 2D-SuGaR preprint)
+  - new: 2 PDFs in 01_Sources/PDFs/ (gitignored)
+  - updated: INDEX.md, log.md
+- Verification: Codex (gpt-5.5) caught (a) DN-Splatter metric mix-up:
+  Chamfer-L1 was actually 0.0216, 0.0194 is Completion (corrected);
+  (b) Sparse2DGS project link was wrong (gsisaoki page is a different ICIP'25
+  paper, not Wu's CVPR'25); fixed with Wu github + CVF link. Scenario
+  hypotheses now explicitly labelled untested.
+
+## [2026-05-18] tooling | arXiv manifest cache for fetch-pdfs.py
+
+- Action: Added `.arxiv-manifest.json` cache in `01_Sources/PDFs/` mapping
+  arXiv id → filename. On subsequent runs the script honors the cache so
+  arXiv API rate-limiting no longer recreates placeholder filenames for
+  already-resolved papers.
+- Pages changed:
+  - updated: `.scripts/fetch-pdfs.py` (manifest load/save + cache hit path)
+  - new: `01_Sources/PDFs/.arxiv-manifest.json` (53 entries, backfilled
+    from existing annotations + manually renamed PDFs)
+  - re-annotated all 7 research docs with stable PDF + 요약 links
+
 ## [2026-05-18] research | MP-SfM + 3DGS vs alternative pipelines
 
 - Action: New research synthesis comparing MP-SfM (CVPR'25) + 3DGS to

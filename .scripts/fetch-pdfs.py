@@ -24,6 +24,7 @@ it resolves to 03_Research/Claude/<stem>.md.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import sys
@@ -36,6 +37,21 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PDF_DIR = REPO_ROOT / "01_Sources" / "PDFs"
 UNAVAILABLE_LOG = PDF_DIR / "_unavailable.md"
+MANIFEST = PDF_DIR / ".arxiv-manifest.json"
+
+
+def load_manifest() -> dict[str, str]:
+    if MANIFEST.exists():
+        try:
+            return json.loads(MANIFEST.read_text())
+        except (json.JSONDecodeError, OSError):
+            return {}
+    return {}
+
+
+def save_manifest(m: dict[str, str]) -> None:
+    PDF_DIR.mkdir(parents=True, exist_ok=True)
+    MANIFEST.write_text(json.dumps(m, indent=2, sort_keys=True, ensure_ascii=False))
 
 ARXIV_ID_RE = re.compile(r"arxiv\.org/(?:abs|html|pdf)/(\d{4}\.\d{4,5})", re.IGNORECASE)
 CVF_PDF_RE = re.compile(
@@ -286,12 +302,38 @@ def main() -> int:
     # Files present (newly downloaded OR previously existing) that belong to this doc.
     local_for_doc: list[tuple[str, str]] = []
 
-    # arXiv — batch metadata fetch first
-    arxiv_meta = arxiv_meta_batch(arxiv_ids) if not args.dry_run or arxiv_ids else {}
-    if args.dry_run and arxiv_ids:
-        # Still fetch metadata so dry-run shows real filenames
-        arxiv_meta = arxiv_meta_batch(arxiv_ids)
+    # arXiv — batch metadata fetch first. Use manifest as cache so that
+    # API rate-limiting on re-runs doesn't recreate placeholder files.
+    manifest = load_manifest()
+    missing_ids = [a for a in arxiv_ids if a not in manifest]
+    arxiv_meta = arxiv_meta_batch(missing_ids) if missing_ids else {}
     for aid in arxiv_ids:
+        # Manifest first (cached real filename), then fresh API, then placeholder.
+        fname = manifest.get(aid)
+        if fname:
+            # Trust cache; do not recompute. If the file got renamed, manifest is the
+            # authoritative pointer.
+            dest = PDF_DIR / fname
+            tag = f"arXiv:{aid}"
+            if dest.exists():
+                print(f"  [skip] {fname}")
+                skipped += 1
+                local_for_doc.append((fname, tag))
+                continue
+            # File missing — re-download under same name
+            if args.dry_run:
+                print(f"  [dry]  arxiv {aid} -> {fname} (cached)")
+                continue
+            ok = download(f"https://arxiv.org/pdf/{aid}.pdf", dest)
+            if ok:
+                print(f"  [ok]   {fname}")
+                downloaded += 1
+                local_for_doc.append((fname, tag))
+            else:
+                unavailable.append((f"https://arxiv.org/pdf/{aid}.pdf", "arxiv fetch failed"))
+            time.sleep(1.0)
+            continue
+
         year, title = arxiv_meta.get(aid, (None, None))
         if not year:
             year = "20" + aid[:2]
@@ -314,6 +356,9 @@ def main() -> int:
             print(f"  [ok]   {fname}")
             downloaded += 1
             local_for_doc.append((fname, tag))
+            # Cache the resolved filename so future API outages don't recreate placeholders.
+            if "arXiv_" not in fname:
+                manifest[aid] = fname
         else:
             unavailable.append((pdf_url, "arxiv fetch failed"))
         time.sleep(1.0)  # be nice to arxiv
@@ -347,6 +392,7 @@ def main() -> int:
 
     if not args.dry_run:
         log_unavailable(unavailable)
+        save_manifest(manifest)
         rebuild_index()
         if not args.no_annotate:
             annotate_doc(target, local_for_doc)

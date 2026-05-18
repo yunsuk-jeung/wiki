@@ -1,10 +1,12 @@
 # Paper Notes Index
 
-Per-paper 원리 + 결과 notes, generated from PDFs in `../PDFs/`.
-Total: 56 notes
+Per-paper 원리 + 결과 notes.
+Total: 58 notes
 
 ## 2026
 
+- [2D-SuGaR: Surface-Aware Gaussian Splatting for Geometrically Accurate Mesh Reconstruction](2026_2D-SuGaR_Surface-Aware_Gaussian_Splatting_for_Geometrically_Accurate_Mesh_Reconstruction.md)
+  - 2DGS에 Metric3Dv2의 monocular depth/normal prior로 초기화·정규화를 더하고 DBSCAN clustering pruning + SuGaR식 joint mesh-Gaussian refinement를 결합해 DTU mesh Chamfer 0.67로 SOTA 달성.
 - [The Role and Relationship of Initialization and Densification in 3D Gaussian Splatting](2026_The_Role_and_Relationship_of_Initialization_and_Densification_in_3D_Gaussian_Splatting.md)
   - 3DGS의 initialization (SfM/laser/stereo matching EDGS/monocular depth)과 densification (ADC/AbsGS/MCMC/IDHFR)의 상호작용을 동일 모델 크기 budget G_max 아래서 system적으로 벤치마크한 분석 페이퍼.
 
@@ -50,6 +52,8 @@ Total: 56 notes
   - Sparse · LR 이미지만으로 단일 forward pass 에 HR 3DGS 를 만드는 feed-forward 프레임워크. MLLM+diffusion 으로 만든 HR reference twin 과 texture-aware density control 로 부족한 high-frequency 정보를 보완.
 - [Self-Calibrating Gaussian Splatting for Large Field-of-View Reconstruction](2025_Self-Calibrating_Gaussian_Splatting_for_Large_Field_of_View_Reconstruction.md)
   - Invertible ResNet + sparse grid 의 hybrid distortion field 와 cubemap resampling 으로 fisheye/광각 카메라까지 self-calibration 하며 3DGS 를 학습.
+- [Sparse2DGS: Geometry-Prioritized Gaussian Splatting for Surface Reconstruction from Sparse Views](2025_Sparse2DGS_Geometry-Prioritized_Gaussian_Splatting_for_Surface_Reconstruction_from_Sparse_Views_Wu.md)
+  - Sparse-view 환경에서 MVS(CLMVSNet) point cloud로 2DGS를 초기화하고, color/feature를 고정한 geometry-prioritized 학습과 reparameterization-based disk regularization, selective Gaussian update를 결합해 3-view DTU mesh reconstruction의 SOTA를 달성.
 - [SplatSuRe: Selective Super-Resolution for Multi-view Consistent 3D Gaussian Splatting](2025_SplatSuRe_Selective_Super-Resolution_for_Multi-view_Consistent_3D_Gaussian_Splatting.md)
   - LR view 중 close-up view 가 이미 갖고 있는 high-frequency 단서를 활용해, undersampled 영역에만 SR pseudo-label 을 선택적으로 주입함으로써 multi-view 일관성을 보존.
 - [Splat-SLAM: Globally Optimized RGB-only SLAM with 3D Gaussians (CVPRW)](2025_Splat_SLAM_Globally_Optimized_RGB_only_SLAM_with_3D_Gaussians_CVPRW.md)

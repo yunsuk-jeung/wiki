@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "03_Research/Claude/Gaussian-Splatting-Deblurring.md",
+                "file": "03_Research/Claude/Gaussian-Splatting-vs-MP-SfM-Pipelines.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Gaussian-Splatting-Deblurring"
+              "title": "Gaussian-Splatting-vs-MP-SfM-Pipelines"
             }
           }
         ]
@@ -185,21 +185,26 @@
   },
   "active": "99af6fba3f2880e2",
   "lastOpenFiles": [
-    "log.md.tmp.252965.1e2088dc2be5",
-    "INDEX.md.tmp.252965.cd6ba8f98e95",
-    "INDEX.md.tmp.252965.0d51cf8a81a5",
+    "log.md.tmp.252965.7861f8a9b0fd",
+    "INDEX.md.tmp.252965.3f24377bb4d0",
+    "INDEX.md.tmp.252965.c780bf72d0ee",
+    "01_Sources/PDFs/2025_Sparse2DGS_Geometry_Prioritized_Gaussian_Splatting_for_Surface_Reconstruction_from_Sparse.pdf",
+    "01_Sources/PDFs/2026_arXiv260500569.pdf",
+    "01_Sources/PDFs/2025_arXiv250420378.pdf",
+    "01_Sources/PDFs/2026_arXiv260320714.pdf",
+    "01_Sources/Notes/2026_2D-SuGaR_Surface-Aware_Gaussian_Splatting_for_Geometrically_Accurate_Mesh_Reconstruction.md",
+    "01_Sources/Notes/2026_2D-SuGaR_Surface-Aware_Gaussian_Splatting_for_Geometrically_Accurate_Mesh_Reconstruction.md.tmp.252965.3dde7d9fa4ae",
+    "01_Sources/Notes/2025_Sparse2DGS_Geometry-Prioritized_Gaussian_Splatting_for_Surface_Reconstruction_from_Sparse_Views_Wu.md",
+    "01_Sources/Notes/2025_Sparse2DGS_Geometry-Prioritized_Gaussian_Splatting_for_Surface_Reconstruction_from_Sparse_Views_Wu.md.tmp.252965.e934fbb20963",
+    "01_Sources/PDFs/2026_2D-SuGaR_Surface-Aware_Gaussian_Splatting_for_Geometrically_Accurate_Mesh_Reconstruction.pdf",
+    "01_Sources/PDFs/2025_Sparse2DGS_Geometry-Prioritized_Gaussian_Splatting_for_Surface_Reconstruction_from_Sparse_Views_Wu.pdf",
+    "90_Verification/Gaussian-Splatting-Mesh-NVS-Dense-Init-verification.md",
+    "03_Research/Claude/Gaussian-Splatting-Mesh-NVS-Dense-Init.md",
+    "03_Research/Claude/Gaussian-Splatting-Deblurring.md",
     "01_Sources/Notes/2025_An_Evaluation_of_DUSt3RMASt3RVGGT_3D_Reconstruction_on_Photogrammetric_Aerial_Blocks.md",
-    "01_Sources/Notes/2025_An_Evaluation_of_DUSt3RMASt3RVGGT_3D_Reconstruction_on_Photogrammetric_Aerial_Blocks.md.tmp.252965.cae79dd9e1ab",
     "01_Sources/Notes/2024_PF3plat_Pose-Free_Feed-Forward_3D_Gaussian_Splatting.md",
-    "01_Sources/Notes/2024_PF3plat_Pose-Free_Feed-Forward_3D_Gaussian_Splatting.md.tmp.252965.bb2363ee72b8",
     "01_Sources/Notes/2025_VGGT_Visual_Geometry_Grounded_Transformer.md",
-    "01_Sources/Notes/2025_VGGT_Visual_Geometry_Grounded_Transformer.md.tmp.252965.9a9ac833bedc",
     "01_Sources/Notes/2025_MP-SfM_Monocular_Surface_Priors_for_Robust_Structure-from-Motion.md",
-    "01_Sources/Notes/2025_MP-SfM_Monocular_Surface_Priors_for_Robust_Structure-from-Motion.md.tmp.252965.69b4a58edd81",
-    "01_Sources/PDFs/2025_An_Evaluation_of_DUSt3RMASt3RVGGT_3D_Reconstruction_on_Photogrammetric_Aerial_Blocks.pdf",
-    "01_Sources/PDFs/2024_PF3plat_Pose-Free_Feed-Forward_3D_Gaussian_Splatting.pdf",
-    "01_Sources/PDFs/2025_VGGT_Visual_Geometry_Grounded_Transformer.pdf",
-    "01_Sources/PDFs/2025_MP-SfM_Monocular_Surface_Priors_for_Robust_Structure-from-Motion.pdf",
     "90_Verification/Gaussian-Splatting-vs-MP-SfM-Pipelines-verification.md",
     "90_Verification/Gaussian-Splatting-Point-Augmentation-verification.md",
     "90_Verification/Gaussian-Splatting-Deblurring-verification.md",
@@ -215,11 +220,6 @@
     "01_Sources/Notes/INDEX.md",
     "01_Sources/Notes/2024_3D_Gaussian_Splatting_in_Robotics_A_Survey.md",
     "01_Sources/Notes/2024_LEGS_Language-Embedded_Gaussian_Splats.md",
-    "01_Sources/Notes/2026_The_Role_and_Relationship_of_Initialization_and_Densification_in_3D_Gaussian_Splatting.md",
-    "01_Sources/Notes/2024_Splat-Nav_Safe_Real-Time_Robot_Navigation_in_Gaussian_Splatting_Maps.md",
-    "01_Sources/Notes/2025_DN_Splatter_Depth_and_Normal_Priors_for_Gaussian_Splatting_and_Meshing.md",
-    "01_Sources/Notes/2024_RT-GuIDE_Real-Time_Gaussian_Splatting_for_Information-Driven_Exploration.md",
-    "01_Sources/Notes/2024_Robust_Gaussian_Splatting.md",
-    "01_Sources/Notes/2025_A_Survey_on_Collaborative_SLAM_with_3D_Gaussian_Splatting.md"
+    "01_Sources/Notes/2026_The_Role_and_Relationship_of_Initialization_and_Densification_in_3D_Gaussian_Splatting.md"
   ]
 }
