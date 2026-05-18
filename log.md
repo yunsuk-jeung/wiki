@@ -79,6 +79,33 @@ Append-only chronological record of wiki operations.
   Existing `02_Research/` and `10_Wiki/` are leftover from older structure; needs
   reconciliation (see INDEX.md > Known Inconsistencies).
 
+## [2026-05-18] research | 3DGS Point / Point-Cloud Augmentation
+
+- Action: Research synthesis answering "are there cases where points are
+  augmented when applying 3DGS?". Reorganized into four primary categories
+  after Codex verification: (1) initialization augmentation (SfM-track,
+  monocular-depth, simple geometric), (2) feed-forward Gaussian-center
+  prediction (MVS, DUSt3R, VGGT), (3) training-time densification control,
+  (4) densification replacement via dense init.
+- Sources: ~20 papers — EAP-GS (CVPR'25), Initialize-to-Generalize, Point
+  Cloud Densification for 3DGS, Dense 3DGS Init (Eurographics), MS-GS,
+  Enhanced 3DGS (MDPI), LE3D, Deblurring 3DGS, MVSplat (ECCV'24 Oral),
+  InstantSplat, Dust-GS, Splatt3R, MV-DUSt3R+, AnySplat (SIGGRAPH Asia'25),
+  Taming 3DGS, GradiSeg (LA-KNN source), EDGS (CVPR'26), "Role and
+  Relationship" (arXiv:2603.20714), OracleGS, SparseGS, LM-Gaussian, Gaussian
+  Splatting as Data Generator.
+- Pages changed:
+  - new: `03_Research/Claude/Gaussian-Splatting-Point-Augmentation.md`
+  - new: `90_Verification/Gaussian-Splatting-Point-Augmentation-verification.md`
+  - updated: `INDEX.md`
+- Verification: **Codex (gpt-5.5)** caught major errors in v1: EAP-GS was
+  incorrectly attributed to ZoeDepth+attention (actually DetectorFreeSfM +
+  density-aware DBSCAN region selection); Dust-GS "Gaussian Process prior"
+  was wrong expansion (correct: Gradient Profile Prior); AnySplat is
+  VGGT-based not DUSt3R lineage; taxonomy mixed init augmentation with
+  feed-forward NVS methods. Fixes applied v2 with restructured 7-section
+  taxonomy.
+
 ## [2026-05-14] research | 3DGS Resolution / Intrinsics / SR / SfM
 
 - Action: New research synthesis answering three follow-up questions on the SR
