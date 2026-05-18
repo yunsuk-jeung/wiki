@@ -79,6 +79,28 @@ Append-only chronological record of wiki operations.
   Existing `02_Research/` and `10_Wiki/` are leftover from older structure; needs
   reconciliation (see INDEX.md > Known Inconsistencies).
 
+## [2026-05-18] research | MP-SfM vs VGGT direct comparison
+
+- Action: Focused 2-method comparison page contrasting paradigm
+  (incremental BA + mono prior vs end-to-end feed-forward transformer),
+  outputs, quantitative results where direct overlap exists (Re10K,
+  ETH3D), scaling/runtime, training cost, 3DGS downstream integration,
+  and per-scenario recommendations.
+- Pages changed:
+  - new: `03_Research/Claude/MP-SfM-vs-VGGT.md`
+  - new: `90_Verification/MP-SfM-vs-VGGT-verification.md`
+  - updated: `INDEX.md`
+- Verification: Codex (gpt-5.5) caught and fixed:
+  - MP-SfM ETH3D SP+LG row: 23.5/55.9/71.8 → 27.3/55.9/71.8 (Table value)
+  - DTU vs ETH3D metric mix-up: MASt3R 0.826 was ETH3D not DTU
+  - VGGT intrinsics: predicts FoV with centered principal point (not
+    free focal/principal)
+  - MP-SfM output nuance: poses + sparse 3D; refined depth maps are
+    internal to BA, not exposed as VGGT-style init
+  - Runtime numbers now have hardware/protocol qualifiers
+  - Scenario table explicitly framed as decision heuristic (no
+    head-to-head benchmark exists)
+
 ## [2026-05-18] research | Mesh + NVS joint improvement — dense init & MP-SfM scenarios
 
 - Question: pointcloud를 dense하게 만들면 GS+mesh 둘 다 좋아지나? MP-SfM 후
