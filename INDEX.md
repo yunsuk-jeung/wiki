@@ -18,6 +18,7 @@
 - [[Gaussian-Splatting-SLAM-Loop-Closure]] — 3DGS-SLAM에서 loop closure와 글로벌 일관성
 - [[Gaussian-Splatting-Resolution-and-Intrinsics]] — 해상도/intrinsic/SR/SfM 간 결합
 - [[Gaussian-Splatting-Point-Augmentation]] — 초기 point cloud 및 가우시안 증강 / 대체
+- [[Gaussian-Splatting-vs-MP-SfM-Pipelines]] — MP-SfM + 3DGS vs VGGT/MASt3R/feed-forward 등 대안 비교
 
 ## Projects (`04_Projects/`)
 
@@ -34,6 +35,7 @@
 - [[Gaussian-Splatting-SLAM-Loop-Closure-verification]] — Claude self-verification (Codex fallback, 2026-05-14)
 - [[Gaussian-Splatting-Resolution-and-Intrinsics-verification]] — Codex 검증 (2026-05-14)
 - [[Gaussian-Splatting-Point-Augmentation-verification]] — Codex 검증 (2026-05-18)
+- [[Gaussian-Splatting-vs-MP-SfM-Pipelines-verification]] — Codex 검증 (2026-05-18)
 
 ## Meta (`05_Meta/`)
 

@@ -1,7 +1,7 @@
 # Paper Notes Index
 
 Per-paper 원리 + 결과 notes, generated from PDFs in `../PDFs/`.
-Total: 52 notes
+Total: 56 notes
 
 ## 2026
 
@@ -12,6 +12,8 @@ Total: 52 notes
 
 - [A Survey on Collaborative SLAM with 3D Gaussian Splatting](2025_A_Survey_on_Collaborative_SLAM_with_3D_Gaussian_Splatting.md)
   - 3DGS 를 explicit map representation 으로 사용하는 multi-robot CoSLAM (CoGS-SLAM) 의 architecture, multi-agent consistency, communication, fusion, optimization 을 체계적으로 분류한 첫 survey.
+- [An Evaluation of DUSt3R/MASt3R/VGGT 3D Reconstruction on Photogrammetric Aerial Blocks](2025_An_Evaluation_of_DUSt3RMASt3RVGGT_3D_Reconstruction_on_Photogrammetric_Aerial_Blocks.md)
+  - UseGeo aerial dataset에서 DUSt3R/MASt3R/VGGT vs COLMAP을 image 개수·overlap 별로 비교 — 학습기반은 sparse/low-overlap에서만 우위, 표준 photogrammetry에서는 COLMAP이 여전히 우월.
 - [BARD-GS: Blur-Aware Reconstruction of Dynamic Scenes via Gaussian Splatting](2025_BARD_GS_Blur_Aware_Reconstruction_of_Dynamic_Scenes_via_Gaussian_Splatting.md)
   - Dynamic scene의 motion blur를 **camera-induced + object-induced** 두 종류로 명시적으로 분리해 순차적으로 처리하는 2-stage 3DGS 프레임워크.
 - [BSGS: Bi-stage 3D Gaussian Splatting for Camera Motion Deblurring](2025_BSGS_Bi-stage_3D_Gaussian_Splatting_for_Camera_Motion_Deblurring.md)
@@ -36,6 +38,8 @@ Total: 52 notes
   - "Initialization이 성능 상한을 결정, regularization은 그 안에서만 개선"이라는 통제 실험 → low-frequency-aware SfM + 3DGS Self-Initialization + Point-Cloud Regularization 3단 init 파이프라인을 제안.
 - [LL-Gaussian: Low-Light Scene Reconstruction and Enhancement via Gaussian Splatting for Novel View Synthesis](2025_LL-Gaussian_Low-Light_Scene_Reconstruction_and_Enhancement.md)
   - 저조도 sRGB 입력에 대해 DUSt3R 기반 dense init + dual-branch (Intrinsic/Transient) Gaussian 분리 + diffusion prior 의 unsupervised 최적화로 normal-light NVS 를 달성.
+- [MP-SfM: Monocular Surface Priors for Robust Structure-from-Motion](2025_MP-SfM_Monocular_Surface_Priors_for_Robust_Structure-from-Motion.md)
+  - COLMAP incremental SfM에 monocular depth/normal prior를 tight하게 통합해 low-overlap·low-parallax·high-symmetry 시나리오에서도 robust한 reconstruction을 수행.
 - [MS-GS: Multi-Appearance Sparse-View 3D Gaussian Splatting in the Wild](2025_MS-GS_Multi-Appearance_Sparse-View_3D_Gaussian_Splatting_in_the_Wild.md)
   - Semantic mask로 anchor된 mono-depth alignment로 dense init point cloud를 만들고, 3D-warping 기반 multi-view pixel/feature loss로 sparse + multi-appearance in-the-wild 3DGS를 정규화.
 - [OracleGS: Grounding Generative Priors for Sparse-View Gaussian Splatting](2025_OracleGS_Grounding_Generative_Priors_for_Sparse-View_Gaussian_Splatting.md)
@@ -52,6 +56,8 @@ Total: 52 notes
   - arXiv v1과 동일한 RGB-only deformable 3DGS SLAM의 CVPRW 정식 버전 — DSPO + proxy depth + online Gaussian deformation 조합.
 - [TrackGS: Optimizing COLMAP-Free 3D Gaussian Splatting with Global Track Constraints](2025_TrackGS_Optimizing_COLMAP-Free_3D_Gaussian_Splatting_with_Global_Track_Constraints.md)
   - Feature track 으로 만든 global 3D anchor (track Gaussian) 와 2D/3D track loss 로 카메라 intrinsics/extrinsics 와 3DGS 를 단일 end-to-end 로 jointly 최적화하는 COLMAP-free 파이프라인.
+- [VGGT: Visual Geometry Grounded Transformer](2025_VGGT_Visual_Geometry_Grounded_Transformer.md)
+  - 1~수백 장 입력을 한 번의 feed-forward로 처리해 camera, depth, point map, point track을 동시에 출력하는 large transformer — DUSt3R/MASt3R/VGGSfM의 iterative optimization을 대체.
 
 ## 2024
 
@@ -89,6 +95,8 @@ Total: 52 notes
   - 임의 다중 에이전트를 지원하는 중앙 서버형 multi-agent 3DGS SLAM — DinoV2 기반 loop detection + FPFH/RANSAC/ICP loop registration + coarse-to-fine submap merging.
 - [MGSO: Monocular Real-time Photometric SLAM with Efficient 3D Gaussian Splatting](2024_MGSO_Monocular_Real-time_Photometric_SLAM_with_Efficient_3D_Gaussian_Splatting.md)
   - DSO photometric SLAM의 dense pixel point cloud로 3DGS map을 초기화하여 RGB-only로 실시간·메모리 효율 dense 매핑을 수행하는 decoupled SLAM.
+- [PF3plat: Pose-Free Feed-Forward 3D Gaussian Splatting for Novel View Synthesis](2024_PF3plat_Pose-Free_Feed-Forward_3D_Gaussian_Splatting.md)
+  - Unposed sparse 이미지에서 monocular depth + visual correspondence로 coarse alignment 후 lightweight refinement로 pixel-aligned 3DGS를 한 번의 feed-forward로 생성.
 - [RP-SLAM: Real-time Photorealistic SLAM with Efficient 3D Gaussian Splatting](2024_RP-SLAM_Real-time_Photorealistic_SLAM_with_Efficient_3D_Gaussian_Splatting.md)
   - Quadtree 적응 sampling + KNN Gaussian filtering + dynamic keyframe window + monocular keyframe initialization을 결합한 decoupled 3DGS SLAM.
 - [RT-GuIDE: Real-Time Gaussian Splatting for Information-Driven Exploration](2024_RT-GuIDE_Real-Time_Gaussian_Splatting_for_Information-Driven_Exploration.md)

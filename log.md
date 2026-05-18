@@ -79,6 +79,37 @@ Append-only chronological record of wiki operations.
   Existing `02_Research/` and `10_Wiki/` are leftover from older structure; needs
   reconciliation (see INDEX.md > Known Inconsistencies).
 
+## [2026-05-18] research | MP-SfM + 3DGS vs alternative pipelines
+
+- Action: New research synthesis comparing MP-SfM (CVPR'25) + 3DGS to
+  alternative pipelines — VGGT/VGGT-X, MASt3R-SfM, GLOMAP, InstantSplat,
+  PF3plat (ICML'25), MV-DUSt3R+, Splatt3R, MVSplat, EDGS,
+  DN-Splatter/MS-GS/LM-Gaussian. Decision matrix per scenario.
+- Pages changed:
+  - new: `03_Research/Claude/Gaussian-Splatting-vs-MP-SfM-Pipelines.md`
+  - new: `90_Verification/Gaussian-Splatting-vs-MP-SfM-Pipelines-verification.md`
+  - new: 4 paper notes in `01_Sources/Notes/` for MP-SfM, VGGT, PF3plat,
+    and the DUSt3R/MASt3R/VGGT evaluation paper
+  - new: 4 PDFs in `01_Sources/PDFs/` (gitignored)
+  - updated: `INDEX.md`, both `01_Sources/{PDFs,Notes}/INDEX.md`
+- Verification: Codex (gpt-5.5). Flagged: typo "raphael", InstantSplat is
+  now MASt3R-based not DUSt3R, "no GS mention" wording, MP-SfM-vs-VGGT
+  ranking claims overreach without head-to-head, "MP-SfM 진정한 약점"
+  over-attributes downstream 3DGS densification weakness to MP-SfM. Fixes
+  applied v2 with synthesis labels.
+
+## [2026-05-18] tooling | Add 요약 (note) links to research-doc PDF section
+
+- Action: Extended `.scripts/fetch-pdfs.py` `annotate_doc` to also link to
+  the matching paper note in `01_Sources/Notes/<same-stem>.md` when it
+  exists. Each entry in the `## Local PDFs` section now ends with
+  `· [요약](note-path)` if a note exists.
+- Re-annotated all 6 research docs.
+- Pages changed:
+  - updated: `.scripts/fetch-pdfs.py`
+  - updated: all `03_Research/Claude/Gaussian-Splatting-*.md` (Local PDFs
+    section re-generated with 요약 links)
+
 ## [2026-05-18] notes | Per-paper key-point notes for 52 PDFs
 
 - Action: Created one paper-note per local PDF in `01_Sources/Notes/`,
