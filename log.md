@@ -79,6 +79,29 @@ Append-only chronological record of wiki operations.
   Existing `02_Research/` and `10_Wiki/` are leftover from older structure; needs
   reconciliation (see INDEX.md > Known Inconsistencies).
 
+## [2026-05-18] notes | Per-paper key-point notes for 52 PDFs
+
+- Action: Created one paper-note per local PDF in `01_Sources/Notes/`,
+  focused on **원리 (principle) + 결과 (results)**. Dispatched 4 parallel
+  Agents to read PDFs and write notes.
+- Pages changed:
+  - new: 52 files in `01_Sources/Notes/<stem>.md` (one per PDF in
+    `01_Sources/PDFs/`)
+  - new: `01_Sources/Notes/INDEX.md` (auto-generated, year-grouped, with
+    한 줄 요약 per entry)
+  - updated: `INDEX.md` (vault root) — added "Paper Notes" section
+- Notes:
+  - Each note has frontmatter (`type: paper-note`, pdf path, arXiv id,
+    venue, year, tags) + `한 줄 요약` + `원리 (Principle)` + `결과 (Results)`
+    + `한계 / Notes`.
+  - 6 duplicate `arXivNNNNNNNNN.pdf` files were removed before
+    summarization (placeholders from earlier API rate-limit fallback).
+  - Quantitative numbers are cited verbatim from each paper's tables /
+    text. Where a number was not explicitly stated, notes write
+    "논문 명시 X".
+  - Survey papers (3DGS in Robotics, Collaborative SLAM) summarize the
+    taxonomy rather than method.
+
 ## [2026-05-18] tooling | Local PDF mirror via official open-access sources
 
 - Action: Added `.scripts/fetch-pdfs.py` (+ thin `.sh` wrapper) to download

@@ -23,6 +23,10 @@
 
 - (비어있음 — 일반 지식 vault. 회사/제품 특화 페이지는 두지 않음.)
 
+## Paper Notes (`01_Sources/Notes/`)
+
+- [[01_Sources/Notes/INDEX|Paper Notes Index]] — 52편 paper별 원리+결과 노트 (대응 PDF는 `01_Sources/PDFs/`)
+
 ## Verification (`90_Verification/`)
 
 - [[Gaussian-Splatting-Deblurring-verification]] — Codex 검증 (2026-05-13)

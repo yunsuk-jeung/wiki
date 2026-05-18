@@ -11,14 +11,12 @@
             "id": "99af6fba3f2880e2",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "pdf",
               "state": {
-                "file": "03_Research/Claude/Gaussian-Splatting-Point-Augmentation.md",
-                "mode": "source",
-                "source": false
+                "file": "01_Sources/PDFs/2025_EAP_GS_Efficient_Augmentation_of_Pointcloud_for_3D_Gaussian_Splatting_in.pdf"
               },
-              "icon": "lucide-file",
-              "title": "Gaussian-Splatting-Point-Augmentation"
+              "icon": "lucide-file-text",
+              "title": "2025_EAP_GS_Efficient_Augmentation_of_Pointcloud_for_3D_Gaussian_Splatting_in"
             }
           }
         ]
@@ -78,7 +76,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 424.5
+    "width": 972.5
   },
   "right": {
     "id": "c86bd0bad2077f36",
@@ -185,31 +183,41 @@
   },
   "active": "99af6fba3f2880e2",
   "lastOpenFiles": [
-    "log.md.tmp.252965.c2dac698e5fc",
-    "01_Sources/PDFs/2026_arXiv260320714.pdf",
-    "01_Sources/PDFs/2025_arXiv250410331.pdf",
-    "01_Sources/PDFs/2024_arXiv240716503.pdf",
-    "01_Sources/PDFs/2024_arXiv240302751.pdf",
-    "01_Sources/PDFs/2024_arXiv240918108.pdf",
-    "01_Sources/PDFs/2024_arXiv240913055.pdf",
-    "01_Sources/PDFs/2026_The_Role_and_Relationship_of_Initialization_and_Densification_in_3D_Gaussian_Splatting.pdf",
-    "01_Sources/PDFs/2025_LL-Gaussian_Low-Light_Scene_Reconstruction_and_Enhancement.pdf",
-    "01_Sources/PDFs/2024_LEGS_Language-Embedded_Gaussian_Splats.pdf",
-    "01_Sources/PDFs/2024_MGSO_Monocular_Real-time_Photometric_SLAM_with_Efficient_3D_Gaussian_Splatting.pdf",
-    "01_Sources/PDFs/INDEX.md",
-    "03_Research/Claude/Gaussian-Splatting-SLAM-Loop-Closure.md",
-    "03_Research/Claude/Gaussian-Splatting-Deblurring.md",
-    "90_Verification/Gaussian-Splatting-Point-Augmentation-verification.md",
+    "log.md.tmp.252965.579c56a56879",
+    "INDEX.md.tmp.252965.8de417ccc30b",
+    "01_Sources/Notes/INDEX.md",
+    "01_Sources/Notes/2024_3D_Gaussian_Splatting_in_Robotics_A_Survey.md",
+    "01_Sources/Notes/2024_3D_Gaussian_Splatting_in_Robotics_A_Survey.md.tmp.252965.bcd81e751995",
+    "01_Sources/Notes/2024_LEGS_Language-Embedded_Gaussian_Splats.md",
+    "01_Sources/Notes/2024_LEGS_Language-Embedded_Gaussian_Splats.md.tmp.252965.dd0a78034732",
+    "01_Sources/Notes/2025_Gaussian_Splatting_is_an_Effective_Data_Generator_for_3D_Object_Detection.md",
+    "01_Sources/Notes/2025_Gaussian_Splatting_is_an_Effective_Data_Generator_for_3D_Object_Detection.md.tmp.252965.f2ce878377aa",
+    "01_Sources/Notes/2026_The_Role_and_Relationship_of_Initialization_and_Densification_in_3D_Gaussian_Splatting.md",
+    "01_Sources/Notes/2026_The_Role_and_Relationship_of_Initialization_and_Densification_in_3D_Gaussian_Splatting.md.tmp.252965.f0ca29f0cbdf",
+    "01_Sources/Notes/2024_Splat-Nav_Safe_Real-Time_Robot_Navigation_in_Gaussian_Splatting_Maps.md",
+    "01_Sources/Notes/2024_Splat-Nav_Safe_Real-Time_Robot_Navigation_in_Gaussian_Splatting_Maps.md.tmp.252965.457420952e62",
+    "01_Sources/Notes/2025_DN_Splatter_Depth_and_Normal_Priors_for_Gaussian_Splatting_and_Meshing.md",
+    "01_Sources/Notes/2025_DN_Splatter_Depth_and_Normal_Priors_for_Gaussian_Splatting_and_Meshing.md.tmp.252965.a0fa9d60c863",
+    "01_Sources/Notes/2024_RT-GuIDE_Real-Time_Gaussian_Splatting_for_Information-Driven_Exploration.md",
+    "01_Sources/Notes/2024_RT-GuIDE_Real-Time_Gaussian_Splatting_for_Information-Driven_Exploration.md.tmp.252965.3905d349558e",
+    "01_Sources/Notes/2024_Robust_Gaussian_Splatting.md",
+    "01_Sources/Notes/2024_Robust_Gaussian_Splatting.md.tmp.252965.92836ae2c260",
+    "01_Sources/Notes/2025_A_Survey_on_Collaborative_SLAM_with_3D_Gaussian_Splatting.md",
+    "01_Sources/Notes/2025_A_Survey_on_Collaborative_SLAM_with_3D_Gaussian_Splatting.md.tmp.252965.c88bcdf8de1e",
+    "01_Sources/Notes/2025_SPC-GS_Gaussian_Splatting_with_Semantic-Prompt_Consistency_for_Indoor_Open-World_Free-view.md",
+    "01_Sources/Notes/2024_RP-SLAM_Real-time_Photorealistic_SLAM_with_Efficient_3D_Gaussian_Splatting.md",
+    "01_Sources/Notes/2025_TrackGS_Optimizing_COLMAP-Free_3D_Gaussian_Splatting_with_Global_Track_Constraints.md",
+    "01_Sources/Notes/2025_GeMS_Efficient_Gaussian_Splatting_for_Extreme_Motion_Blur.md",
+    "01_Sources/Notes/2025_SRSplat_Feed-Forward_Super-Resolution_Gaussian_Splatting_from_Sparse_Multi-View_Images.md",
+    "01_Sources/Notes/2024_MGSO_Monocular_Real-time_Photometric_SLAM_with_Efficient_3D_Gaussian_Splatting.md",
+    "01_Sources/Notes/2025_OracleGS_Grounding_Generative_Priors_for_Sparse-View_Gaussian_Splatting.md",
+    "01_Sources/Notes/2025_SplatSuRe_Selective_Super-Resolution_for_Multi-view_Consistent_3D_Gaussian_Splatting.md",
+    "01_Sources/Notes/2025_DOF_GS_Adjustable_Depth_of_Field_3D_Gaussian_Splatting_for_Post_Capture_Refocusing_Defocus.md",
+    "01_Sources/Notes/2025_MS-GS_Multi-Appearance_Sparse-View_3D_Gaussian_Splatting_in_the_Wild.md",
+    "01_Sources/Notes/2025_Self-Calibrating_Gaussian_Splatting_for_Large_Field_of_View_Reconstruction.md",
+    "01_Sources/Notes/2025_DoF-Gaussian_Controllable_Depth-of-Field_for_3D_Gaussian_Splatting.md",
     "03_Research/Claude/Gaussian-Splatting-Point-Augmentation.md",
-    "90_Verification/Gaussian-Splatting-Resolution-and-Intrinsics-verification.md",
-    "03_Research/Claude/Gaussian-Splatting-Resolution-and-Intrinsics.md",
-    "90_Verification/Gaussian-Splatting-SLAM-Loop-Closure-verification.md",
-    "03_Research/Claude/Gaussian-Splatting-Robust-Input.md",
-    "90_Verification/Gaussian-Splatting-Deblurring-verification.md",
-    "90_Verification/Gaussian-Splatting-Robust-Input-verification.md",
-    "KV Cache.md",
-    "Robust Gaussian Splatting.md",
-    "LEGS.md",
-    "Welcome.md"
+    "01_Sources/Notes/2025_LL-Gaussian_Low-Light_Scene_Reconstruction_and_Enhancement.md",
+    "01_Sources/Notes/2025_Initialize_to_Generalize_A_Stronger_Initialization_Pipeline_for_Sparse-View_3DGS.md"
   ]
 }
