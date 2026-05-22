@@ -328,6 +328,7 @@ LR 입력에서 HR novel view를 합성하거나, training 이미지가 LR이어
 ## Related Wiki Pages
 
 - [[Gaussian-Splatting-Deblurring]] — motion/defocus blur 전용 (별도 문서)
+- [[Gaussian-Splatting-Floater-Removal]] — floater 원인과 제거 방법 카테고리별 정리
 - [[3D Gaussian Splatting]] — 기본 표현
 - [[SLAM]] · [[RGB-D]] · [[RealSense]]
 

@@ -51,6 +51,78 @@ control** (split/clone/prune) 으로 가우시안을 늘린다. 두 가지 한�
 
 ---
 
+## 0.5. Counter-thesis: 점이 너무 많으면 오히려 나쁠 수 있다
+
+§0이 "점이 부족하면 나쁘다" 라면, 반대 방향도 동시에 성립한다 — **단순히 양을 늘리는
+init은 비용 대비 이득이 작거나 음수일 수 있다**. 본 페이지의 augmentation 방법들도
+이 위험을 (명시적/암시적으로) 인지하고 설계됨.
+
+### 직접 정량 근거: arXiv:2603.20714
+
+같은 벤치마크에서 **dense init이 sparse init보다 성능을 떨어뜨리는 시나리오**가 보고됨.
+
+- **Finding #6**: laser scan 균일 dense init이 ScanNet++ on-trajectory에서 IDHFR/MCMC
+  densification 성능을 **오히려 낮춤**. 이유:
+  - 균일 density가 "textured 영역에 더 많은 가우시안을 배치" 하는 densification 전략을
+    방해. Budget이 잘못 분배됨.
+  - Reflective 표면 (유리창 등) 은 laser 포인트가 빠져 가짜 균일성. 그 영역은 budget이
+    이미 다른 곳에 소진되어 못 채움.
+- **Finding #1**: "어떤 densification 조합에서는 dense init이 오히려 성능을 떨어뜨림"
+  (전반 결론).
+- **Finding #5**: "Sparse SfM 대비 dense init의 이득은 전반적으로 작음" — laser scan
+  추가 도입 가치 **제한적**.
+- **Finding #2**: dense init은 **off-trajectory** test (train view에서 멀리 떨어진
+  관측) 에서만 유의미한 이득. **On-trajectory** (robot mapping 처럼 trajectory를
+  따라 보는 시나리오) 에선 효과 미미. 비용 대비 효과 의사결정에 직결.
+- **Finding #3**: MCMC, IDHFR 은 init quality 에 둔감 → **좋은 densification만 있으면
+  init 노력의 한계 수익이 거의 0** 일 수 있음.
+
+### 부가 메커니즘 (위 논문 외)
+
+- **노이즈의 영구 정착**: MVS / DUSt3R / monocular depth로 만든 dense init은 outlier
+  점을 적잖이 포함. Densification은 점을 늘리지만 잘못된 init 점을 적극 제거하지는
+  않음 — 그 점들이 [[Gaussian-Splatting-Floater-Removal|floater]] 의 발판이 됨.
+  Opacity reset이 일부 도움이 되지만 한계.
+- **계산 비용 직접 비례**: per-iter splat rendering, gradient backprop, optimizer
+  state 모두 N에 비례. 같은 wall-time이면 수렴 덜 됨. GPU memory도 압박.
+- **Densification의 진단 능력 잠식**: vanilla ADC는 "어디가 부족한지" 를 view-space
+  gradient로 학습 중 발견. 이미 균일 dense면 발견할 게 없어 정보를 못 얻고, 도리어
+  잘못된 곳을 split 함.
+
+### 본 페이지 방법들이 이 위험에 대응하는 방식
+
+대부분의 dense-init 논문은 단순히 "더 dense" 가 아니라 **"선별된 dense"** 를 제공:
+
+- **[[EAP-GS]]** — DBSCAN-유사 region selection으로 **attention region에만** 점 추가.
+  전 영역 균일 dense를 피함.
+- **[[Dust-GS]]** — DUSt3R pointmap을 그대로 쓰지 않고 **dynamic depth mask** 로
+  far-distance 노이즈 제거.
+- **[[LE3D]] Cone Scatter** — random sampling이지만 **camera cone** 으로 공간 제약.
+- **[[Initialize to Generalize]]** — **geometric / visibility prior** 로 noise 억제.
+- **[[EDGS]]** — dense하되 **triangulated 2D correspondences** (= view-dependent
+  quality 와 정합) 기반. Laser처럼 view-독립 균일과 다름.
+
+### 실용 가이드라인
+
+1. **첫 시도는 항상 vanilla sparse SfM + 좋은 densification** (3DGS-MCMC, AbsGS).
+   이게 베이스라인이고, 양 늘리기는 그 다음.
+2. **Sparse-view (8~20장) 이면 dense init 이득 큼** — DUSt3R / MVS 도입 가치 있음.
+   View가 충분하면 ROI 급감.
+3. **Robot trajectory / on-trajectory 평가 시나리오** — laser scan 같은 균일 dense
+   init은 비용 대비 효과 적음. SfM + monocular depth augmentation 정도가 적절.
+4. **Dense init을 쓰면 반드시 정제** — confidence threshold, far-distance mask,
+   NN-distance outlier 제거. 정제 없으면 floater 정착지가 됨.
+5. **Init과 densification 짝짓기** — MCMC/IDHFR은 init에 둔감하므로 init 노력 줄여도
+   됨. vanilla ADC는 init 품질에 더 민감.
+6. **"분포가 view-quality와 정합하는가"** 가 양보다 중요. 같은 점 수여도 EDGS-style
+   correspondence-driven 분포는 laser-style 균일 분포보다 효과적.
+
+→ 종합하면 **"more is better"는 거짓**. 본 페이지의 augmentation 방법들이 가치를 갖는
+지점은 단순 양 증가가 아니라 **"densification이 발견 못 하는 영역에 view-aware
+quality 점을 선별적으로 추가"** 하는 부분.
+
+---
+
 ## 1. Initialization Augmentation (sparse SfM 점군 enrich)
 
 기존 SfM 점군을 출발점으로 두고, 추가 점을 *섞어 넣어* enriched cloud를 만든 뒤

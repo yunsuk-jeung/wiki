@@ -20,6 +20,7 @@
 - [[Gaussian-Splatting-Point-Augmentation]] — 초기 point cloud 및 가우시안 증강 / 대체
 - [[Gaussian-Splatting-vs-MP-SfM-Pipelines]] — MP-SfM + 3DGS vs VGGT/MASt3R/feed-forward 등 대안 비교
 - [[Gaussian-Splatting-Mesh-NVS-Dense-Init]] — Mesh + NVS 동시 개선용 dense init / mesh-aware GS variant 결정 매트릭스
+- [[Gaussian-Splatting-Floater-Removal]] — 3DGS의 floater 원인과 카테고리별 제거 방법 (densification 개선 / depth prior / SDS / surface-aligned / post-hoc)
 - [[MP-SfM-vs-VGGT]] — MP-SfM vs VGGT 계열 직접 비교 (paradigm, 정량, scaling, 3DGS 다운스트림)
 
 ## Projects (`04_Projects/`)

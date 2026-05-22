@@ -16,6 +16,58 @@ Append-only chronological record of wiki operations.
 
 ---
 
+## [2026-05-22] update | Point Augmentation §0.5 counter-thesis
+
+- Action: `Gaussian-Splatting-Point-Augmentation.md` 에 §0.5 "Counter-thesis: 점이
+  너무 많으면 오히려 나쁠 수 있다" 보조 섹션 추가. §0이 "점 부족" 한계를 다루는데
+  반대 방향 (점 과다로 인한 성능 저하/낭비) 도 동시 성립함을 명시적으로 기록.
+  근거: arXiv:2603.20714 의 Finding #1/#2/#3/#5/#6 (laser scan dense init이
+  on-trajectory에서 IDHFR/MCMC 성능 저하; sparse vs dense 이득 작음; MCMC는 init
+  quality에 둔감 등). 부가 메커니즘 (노이즈 영구 정착, 계산 비용, densification
+  진단 능력 잠식) 정리. 본 페이지 각 방법이 이 위험에 어떻게 대응하는지
+  (EAP-GS 의 region selection, Dust-GS 의 dynamic depth mask 등) cross-reference.
+  Floater-Removal 페이지와 연결.
+- Sources: 2603.20714 (이미 위키 paper note 존재).
+- Pages changed:
+  - updated: `03_Research/Claude/Gaussian-Splatting-Point-Augmentation.md`
+    (§0.5 신규)
+- Verification: 미수행. §0.5 내용은 기존 paper note (2603.20714) finding 의
+  재인용 위주라 새 사실 주장은 적지만, 추후 verification 시 동일 finding 번호
+  정확성 cross-check 필요.
+- Notes: 사용자 질문 "gs 돌리기 전에 point 가 너무 많으면 오히려 안좋다는 얘기가
+  있나?" 에서 시작. §0과의 균형을 위해 별도 sub-section으로 분리.
+
+---
+
+## [2026-05-22] research | Gaussian Splatting Floater Removal
+
+- Action: 새 페이지 `03_Research/Claude/Gaussian-Splatting-Floater-Removal.md` 작성.
+  3DGS에서 floater(허공에 떠있는 잘못된 가우시안)의 원인을 단계별로 분해하고
+  (init / densification / loss / 표현 / post-hoc), 각 단계 개입 방법을 9개 카테고리로
+  정리: vanilla 메커니즘 / densification 개선 (Pixel-GS, AbsGS, Mini-Splatting,
+  Taming-3DGS, 3DGS-MCMC, Trim 3DGS) / depth-geometry prior (DNGaussian,
+  Depth-Reg GS, DN-Splatter, FSGS) / visibility 일관성 / SDS-generative prior
+  (SparseGS, DropGaussian) / surface-aligned 표현 (2DGS, GOF, SuGaR, PGSR) /
+  robust + distractor (SpotLessSplats, Robust GS, Asymmetric Dual) / background
+  modeling / post-hoc cleanup.
+- Sources: 메모리 기반 정리. SparseGS는 기존 paper note 인용. arXiv ID와 venue는
+  draft 상태이며 verification에서 cross-check 예정.
+- Pages changed:
+  - new: `03_Research/Claude/Gaussian-Splatting-Floater-Removal.md` (status: draft)
+  - updated: `INDEX.md` (Research section에 신규 페이지 등록)
+  - updated: `03_Research/Claude/Gaussian-Splatting-Robust-Input.md` (Related Wiki
+    Pages에 cross-link 추가)
+- Verification: 미수행. 페이지 헤더에 `status: draft`. 다음 세션에서 Codex 또는
+  Claude self-verification 후 `reviewed`로 승급 예정. 1차 체크 대상은 다수 arXiv ID
+  (AbsGS, Pixel-GS, 3DGS-MCMC 등 메모리 기반) 와 venue 표기.
+- Notes: 사용자 요청 ("gs 에서 floater 들 제거하는 방법들" → 별도 페이지) 으로 시작.
+  Robust-Input.md에 짧은 섹션이 아니라 독립 페이지로 분리한 이유는 (a) floater 문제가
+  sparse-view / 저화질 / 일반 scene 모두에 걸쳐 있어 한 페이지에 묶기 어렵고,
+  (b) 원인 단계별 분해 (init → densification → loss → 표현 → post-hoc) 가 별도
+  taxonomy를 요구하기 때문.
+
+---
+
 ## [2026-05-13] research | Gaussian Splatting Deblurring
 
 - Action: Created initial research synthesis on 3DGS deblurring (motion + defocus blur).
