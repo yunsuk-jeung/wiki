@@ -9,6 +9,8 @@
 ## Concepts (`02_Concepts/`)
 
 - [[3D Gaussian Splatting]] — 실시간 rasterization 기반 novel-view-synthesis
+- [[2D Gaussian Splatting]] — disambiguation: surface-aligned 2DGS (Huang 2024) vs image-domain 2D GS
+- [[Gaussian Splatting Rasterizers]] — vanilla (Inria) vs gsplat (Nerfstudio) 구현체 비교 + 라이선스/기능/성능
 - [[SLAM]] — Simultaneous Localization and Mapping 개요
 
 ## Research (`03_Research/Claude/`)

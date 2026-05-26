@@ -6,7 +6,7 @@ Total: 58 notes
 ## 2026
 
 - [2D-SuGaR: Surface-Aware Gaussian Splatting for Geometrically Accurate Mesh Reconstruction](2026_2D-SuGaR_Surface-Aware_Gaussian_Splatting_for_Geometrically_Accurate_Mesh_Reconstruction.md)
-  - 2DGS에 Metric3Dv2의 monocular depth/normal prior로 초기화·정규화를 더하고 DBSCAN clustering pruning + SuGaR식 joint mesh-Gaussian refinement를 결합해 DTU mesh Chamfer 0.67로 SOTA 달성.
+  - 2DGS + Metric3Dv2 depth/normal prior + DBSCAN cluster pruning + SuGaR식 "Relaxed 3D" surfel (s_z=10⁻³) joint refinement. DTU Chamfer 0.67 SOTA. Eurographics 2026 Short Paper. 본 노트에 심층 분석 (4 컴포넌트 ablation 기여 분해, "Relaxed 3D" insight 일반성, DBSCAN 가정 한계, MILo/RaDe-GS 비교, 실용 도입 가이드) 포함.
 - [The Role and Relationship of Initialization and Densification in 3D Gaussian Splatting](2026_The_Role_and_Relationship_of_Initialization_and_Densification_in_3D_Gaussian_Splatting.md)
   - 3DGS의 initialization (SfM/laser/stereo matching EDGS/monocular depth)과 densification (ADC/AbsGS/MCMC/IDHFR)의 상호작용을 동일 모델 크기 budget G_max 아래서 system적으로 벤치마크한 분석 페이퍼.
 

@@ -6,7 +6,7 @@ author: Claude
 date: 2026-05-22
 tags: [3DGS, floater, pruning, densification, regularization, sparse-view, robust]
 ---
-
+2
 # Floater Removal in 3D Gaussian Splatting
 
 > **Coverage**: 3DGS 학습 결과에서 흔히 나타나는 **floater** (허공에 떠 있는 잘못된
@@ -151,8 +151,12 @@ Test view에서 floater가 보이지만 train view에서는 안 보이는 비대
   flatten하는 regularization. mesh 추출이 주 목적이지만 floater 감소 부수효과.
 - **[[PGSR]]** (Chen et al., arXiv:2406.06521) — planar-based, 강한 geometric 손실.
 - **[[Sparse2DGS]]** — geometry-prioritized 2DGS, sparse-view 표면 복원에 floater 적음.
-- **[[2D-SuGaR]]** (arXiv:2606.x, 2026 preprint) — 2DGS + SuGaR 결합형, surface-aware
-  pruning 강화.
+- **[[2D-SuGaR]]** (Gupta et al., **Eurographics 2026 Short Paper**, arXiv:2605.00569)
+  — 2DGS + Metric3Dv2 depth/normal prior + DBSCAN cluster pruning + SuGaR식 joint
+  mesh-Gaussian refinement (Relaxed 3D surfel, s_z=10⁻³). DTU Chamfer 0.67로 SOTA
+  (2DGS 0.80, GOF 0.74, RaDe-GS/MILo 0.68 대비). 본 페이지에선 surface-aligned +
+  cluster pruning 결합 사례. 자세한 분석은
+  [요약](../../01_Sources/Notes/2026_2D-SuGaR_Surface-Aware_Gaussian_Splatting_for_Geometrically_Accurate_Mesh_Reconstruction.md).
 
 [[Gaussian-Splatting-Mesh-NVS-Dense-Init]] 페이지에 surface-aware variant의 mesh/NVS
 trade-off가 정리되어 있다.

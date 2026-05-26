@@ -49,8 +49,11 @@ Gaussian을 split / clone / prune 한다.
 
 ## Related Pages
 
+- [[2D Gaussian Splatting]] — surface-aligned 변종 (Huang 2024) 및 image-domain 2D GS 와의 disambiguation
+- [[Gaussian Splatting Rasterizers]] — vanilla (Inria) vs gsplat (Nerfstudio) 구현체 비교
 - [[Gaussian-Splatting-Deblurring]] — motion/defocus blur 입력 대응
 - [[Gaussian-Splatting-Robust-Input]] — 화질 저하 / 로봇 trajectory 대응
+- [[Gaussian-Splatting-Floater-Removal]] — floater 원인과 제거 방법 카테고리별 정리
 - [[SLAM]] — 3DGS 기반 dense SLAM (SplaTAM, MonoGS 등)
 
 ## Sources

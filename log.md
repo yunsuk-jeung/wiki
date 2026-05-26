@@ -16,6 +16,130 @@ Append-only chronological record of wiki operations.
 
 ---
 
+## [2026-05-26] update | Point-Augmentation §1.2 비교표 추가
+
+- Action: `Gaussian-Splatting-Point-Augmentation.md` §1.2 (Monocular depth 기반
+  augmentation) 에 "SfM + deep depth init 패턴 시나리오별 선택" 비교표 추가.
+  4단계 공통 골격 (SfM → deep depth → alignment → back-project) 명시.
+  표 컬럼: 시나리오 / 첫 시도 / Alignment 단위 / 모델 / 정제 전략. MS-GS,
+  2D-SuGaR, Sparse2DGS, LM-Gaussian, InstantSplat/Dust-GS, DN-Splatter 행 포함.
+  §0.5 counter-thesis와 cross-link. 추가로 §1.2 본문에 2D-SuGaR 항목을 신규
+  진입시킴 (기존 MS-GS / Enhanced 3DGS 뒤).
+- Sources: 기존 위키 paper note (MS-GS, 2D-SuGaR, Sparse2DGS, LM-Gaussian,
+  Dust-GS, DN-Splatter, InstantSplat) 재인용.
+- Pages changed:
+  - updated: `03_Research/Claude/Gaussian-Splatting-Point-Augmentation.md`
+    (§1.2 비교표 추가 + 2D-SuGaR 진입)
+- Notes: 사용자 질문 "wiki 내에서 SfM 후 deep depth로 point init 하는 기법
+  검색" → "비교표 추가" 요청. 본 추가는 위키 내 정보를 신규 axis (시나리오별
+  선택 기준) 로 재정리한 것이며 새 외부 source 없음.
+
+---
+
+## [2026-05-26] concept | Gaussian Splatting Rasterizers (vanilla vs gsplat)
+
+- Action: 새 concept 페이지 `02_Concepts/Gaussian Splatting Rasterizers.md` 작성.
+  CUDA rasterizer 구현체 비교: Inria `diff-gaussian-rasterization` (vanilla,
+  SIGGRAPH 2023, non-commercial) vs Nerfstudio `gsplat` (BSD-3, JMLR 2025
+  arXiv:2409.06765). 8개 섹션: 기본 정보, 수학 동등성, 성능 (gsplat 1.2~1.5×
+  학습 가속), API/사용성, 호환성 함정 (vanilla baseline 재현 시 ±0.1 PSNR 차이
+  가능), 선택 기준, 위키 trick 매핑 (gsplat의 `antialiased=True`/`absgrad=True`
+  가 본 위키의 Mip-Splatting/AbsGS 항목을 옵션화한 부분), 기타 rasterizer
+  (Brush, SuperSplat, gsplat.js, Taichi-GS 등).
+- Sources: Kerbl et al. 2023 (arXiv:2308.04079), Ye et al. gsplat JMLR 2025
+  (arXiv:2409.06765), 기존 위키 컨텍스트의 Mip-Splatting/AbsGS/2DGS 인용.
+- Pages changed:
+  - new: `02_Concepts/Gaussian Splatting Rasterizers.md` (status: draft)
+  - updated: `INDEX.md` (Concepts 섹션)
+  - updated: `02_Concepts/3D Gaussian Splatting.md` (Related Pages cross-link)
+- Verification: 미수행. arXiv:2409.06765 (gsplat 논문) 의 venue (JMLR 2025) 와
+  성능 수치 (1.2~1.5×) 는 메모리 기반 일반 경향, 정확한 벤치마크 수치는
+  논문 직접 확인 필요. 라이선스 정보는 표준화된 사실.
+- Notes: 사용자 질문 "glut [gsplat] 방식으로 렌더링 하는거랑 그냥 vanila 로
+  렌더링 하는거랑 뭐가 달라" 에서 시작. 두 라이브러리가 같은 수학이지만
+  라이선스/기능 옵션 차이가 큰 점이 산업/연구 선택에 직접 영향을 미치는
+  durable 정보라 별도 entry 가치 있음. gsplat이 사실상 표준이 되어가고 있어
+  trick 매핑 표가 추가 가치.
+
+---
+
+## [2026-05-26] update | 2D GS 페이지에 COLMAP/SfM 오해 항목 추가
+
+- Action: `02_Concepts/2D Gaussian Splatting.md` "자주 생기는 오해" 섹션에 5번째
+  항목 추가 — "2DGS는 COLMAP 안 돌려도 된다" 오해 명시 정정. 2DGS는 3DGS와
+  동일 pipeline (multi-view → COLMAP pose + SfM sparse init → ADC) 을 그대로
+  사용하며, "2D" 는 primitive 차원 변경 (3D ellipsoid → 2D disk) 일 뿐 pipeline
+  변경이 아님을 강조. 2D-SuGaR 논문이 직접 "2DGS is dependent on SfM" 인용.
+  SfM-free 트랙 (InstantSplat/MASt3R/MonoGS-SLAM) 은 primitive 차원과 직교임을
+  추가.
+- Sources: arXiv:2403.17888 (Huang 2DGS), arXiv:2605.00569 (2D-SuGaR 본문 인용).
+- Pages changed:
+  - updated: `02_Concepts/2D Gaussian Splatting.md` (오해 #5 추가)
+- Notes: 사용자 질문 "2d gs 는 그럼 colmap 같은거 안돌리는거야?" 에서 시작.
+  이름의 "2D" 가 입력 차원으로 오해되기 쉬워 disambiguation 페이지 본연 목적에
+  부합하는 항목.
+
+---
+
+## [2026-05-26] concept | 2D Gaussian Splatting disambiguation 페이지
+
+- Action: 새 concept 페이지 `02_Concepts/2D Gaussian Splatting.md` 작성.
+  "2D Gaussian Splatting" 이라는 이름이 두 별개 트랙을 동시에 가리키는 혼동을
+  해소하는 disambiguation 페이지: (1) **Surface-aligned 2DGS** (Huang et al.,
+  SIGGRAPH 2024, arXiv:2403.17888) — 3D scene을 2D oriented disk로 재구성, 3DGS
+  후속, [[2D-SuGaR]] base. (2) **Image-domain 2D Gaussian Splatting** —
+  GaussianImage / GaussianSR-2D 등, 3D 무관 이미지 평면 splatting.
+  Primitive 비교표 (scale 차원, rendering 방식 등), regularization (normal
+  consistency, depth distortion), 변종 (2D-SuGaR, Sparse2DGS, GOF, PGSR,
+  RaDe-GS, MILo), "Relaxed 3D" trick의 일반성, 자주 생기는 오해 4개,
+  disambiguation 표기 권장 포함.
+- Sources: arXiv:2403.17888 (Huang 2DGS), arXiv:2403.08551 (GaussianImage),
+  arXiv:2407.18046 (GaussianSR-2D). 모두 기존 위키 컨텍스트에서 확인됨.
+- Pages changed:
+  - new: `02_Concepts/2D Gaussian Splatting.md` (status: draft)
+  - updated: `INDEX.md` (Concepts 섹션)
+  - updated: `02_Concepts/3D Gaussian Splatting.md` (Related Pages cross-link
+    추가 — 2D GS disambiguation, Floater-Removal)
+- Verification: 미수행 (status: draft). Track 1 (Huang 2DGS) 의 paper detail
+  과 Track 2 (GaussianImage, GaussianSR-2D) 의 인용은 기존 paper note 와
+  Robust-Input.md §B.3 에서 검증된 표기 재사용.
+- Notes: 사용자 질문 "2d GS 는 일반적인 2d gaussian splatting 이랑 뭐가 달라"
+  에서 시작. 위키 내에서 두 트랙이 같은 단어로 불리는 충돌이 [[Gaussian-Splatting-Robust-Input]]
+  §B.3 (GaussianSR-2D vs -3D 분리) 와 [[2D-SuGaR]] 노트에서 이미 나타남 →
+  단일 disambiguation 페이지로 정리.
+
+---
+
+## [2026-05-22] update | 2D-SuGaR paper note 심층 분석으로 확장
+
+- Action: `2026_2D-SuGaR_...md` paper note를 PDF 전문 (4페이지 Eurographics 2026
+  Short Paper) 재독 후 심층 분석으로 확장. 기존 4-section (원리/결과/한계) 위에
+  추가: (a) Pipeline 다이어그램 텍스트, (b) Loss formula 모든 컴포넌트 명시,
+  (c) Ablation Table 2/3 의 Δ 분해 — Normal Prior Loss (−0.035) 와 Mesh Refinement
+  (−0.041) 가 단일 기여 1·2위, Depth Init은 DTU에서 −0.005로 거의 무의미,
+  (d) "Relaxed 3D" surfel (s_z=10⁻³) 의 일반성 — Strict 2D refinement는 baseline
+  보다 오히려 악화 (0.787 vs 0.759), (e) DBSCAN 가정 한계 (단일 connected component
+  → multi-object/unbounded scene 불가), (f) concurrent MILo / RaDe-GS / GOF 비교,
+  (g) 실용 도입 가이드 (mesh quality critical 한정, NVS만이면 RaDe-GS로 충분,
+  normal prior loss만 부분 차용 가능).
+- Sources: PDF arXiv:2605.00569v1 (1 May 2026).
+- Pages changed:
+  - updated: `01_Sources/Notes/2026_2D-SuGaR_...md` (대폭 확장, 한 줄 요약 + 원리
+    + 결과 표 + 한계 (저자 명시 + 본 노트 비판) + 심층 분석 + 관련 연구 비교 +
+    wiki 컨텍스트 + 실용 권장)
+  - updated: `01_Sources/Notes/INDEX.md` (요약 한 줄에 심층 분석 포함 명시)
+  - updated: `03_Research/Claude/Gaussian-Splatting-Floater-Removal.md` (§6에서
+    `arXiv:2606.x` placeholder를 실제 `arXiv:2605.00569` + Eurographics 2026
+    Short Paper venue + 정량 결과로 정정)
+- Verification: PDF 1차 출처 직접 인용으로 cross-check 완료. arXiv 번호, venue,
+  저자, 모든 정량 수치 (Chamfer, time, ablation Δ, hyperparam λ_c/λ_n/λ_d, γ/δ,
+  k=4, P_90, s_z=10⁻³, 1000 px/image, 75K cap) PDF 본문과 일치.
+- Notes: 사용자 요청 "2d-sugar 다운받고 자세히 분석". PDF는 이미 로컬에 있어
+  download skip. 기존 note도 이미 정확했지만 심층 분석/비판/실용 가이드 layer가
+  부족해 추가.
+
+---
+
 ## [2026-05-22] update | Point Augmentation §0.5 counter-thesis
 
 - Action: `Gaussian-Splatting-Point-Augmentation.md` 에 §0.5 "Counter-thesis: 점이

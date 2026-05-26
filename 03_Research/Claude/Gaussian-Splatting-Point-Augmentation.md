@@ -158,15 +158,53 @@ SfM의 candidate 영역이나 two-view track을 활용해 의미 있는 점만 r
 
 ### 1.2 Monocular depth 기반 augmentation
 
-학습된 단안 depth (ZoeDepth, Depth-Anything 등) 의 dense depth를 back-project해 추가 점.
+학습된 단안 depth (ZoeDepth, Depth-Anything, Metric3Dv2 등) 의 dense depth를
+back-project해 추가 점.
 
 - **[[MS-GS]]** (Multi-Appearance Sparse-View 3DGS in the Wild, arXiv:2509.15548) —
-  depth prediction을 SfM depth와 align한 뒤 pixel을 scene 좌표로 back-project해
-  dense 점군 생성.
+  **Semantic depth alignment**: SfM points를 SAM에 prompt로 던져 region M_i 추출,
+  region마다 least-squares로 mono-depth의 scale/shift를 SfM에 정렬: `argmin
+  ‖s·D^mono(u,v) + t − d^sfm‖²`. **Local-semantic alignment** 라 inter-object 상대
+  깊이 오차에 강건. Back-projection으로 dense init.
+
+- **[[2D-SuGaR]]** (Eurographics 2026 Short, arXiv:2605.00569) — Metric3Dv2 per-image
+  mono-depth + normal. **Per-image scale correction**으로 SfM 점군 reference 정렬
+  (region 분할 없는 간단판). 이미지당 1000 픽셀 (50% center bias) sampling →
+  back-project, normal로 2D Gaussian orientation 초기화. N_samples =
+  min(75000, 1000·N_images). 자세히는
+  [paper note](../../01_Sources/Notes/2026_2D-SuGaR_Surface-Aware_Gaussian_Splatting_for_Geometrically_Accurate_Mesh_Reconstruction.md).
 
 - **["Enhanced 3DGS via Depth Priors, Adaptive Densification, and Denoising"]**
   (MDPI Sensors 2025) — **Depth-Anything V2**의 metric depth로 depth-aware
   regularization + adaptive densification + denoising.
+
+#### 비교 — "SfM + deep depth init" 패턴 시나리오별 선택
+
+본 §1.2 의 방법들 + §1.1·§2.2 의 관련 방법을 가로질러 정리. 거의 모든 기법이
+**4단계 공통 골격** 을 공유:
+
+1. **SfM 실행** → sparse 3D point + camera pose/intrinsic
+2. **Deep depth model 호출** → per-image dense depth (mono) 또는 pointmap (DUSt3R)
+3. **Scale/shift alignment** → mono-depth의 scale ambiguity를 SfM 점 기준 정렬
+   (global / per-image / per-region 단위 차이)
+4. **Back-project** → dense 3D 점 (색은 input image, 위치는 정렬된 depth, 선택적 normal)
+
+차이가 결과를 좌우하는 축은 (a) **alignment 단위**, (b) **사용 모델**, (c) **outlier
+정제 전략**. 모델 선택보다 alignment·정제가 더 중요.
+
+| 시나리오 | 첫 시도 | Alignment | 모델 | 정제 |
+|---|---|---|---|---|
+| 일반 sparse-view, SfM 잘 됨 | **[[MS-GS]]** | per-semantic-region | mono-depth (학습기반) | semantic mask로 region 분리 |
+| 표면/mesh 품질 critical | **[[2D-SuGaR]]** | per-image | Metric3Dv2 | DBSCAN cluster pruning (7K iter) |
+| In-the-wild, multi-appearance | **[[MS-GS]]** | per-semantic-region | mono-depth | semantic mask가 appearance 변화에 robust |
+| 3-view 극한 sparse + mesh | **[[Sparse2DGS]]** (§1.1) | implicit (MVS) | CLMVSNet (학습 MVS) | feature consistency loss |
+| SfM이 textureless에서 실패 | **[[LM-Gaussian]]** (§5) | DUSt3R + mono-depth fusion | DUSt3R + Marigold | fg/bg threshold + cross-view reprojection |
+| SfM 자체 우회 (pose-free OK) | **[[InstantSplat]] / [[Dust-GS]]** (§2.2) | global Weiszfeld | DUSt3R | dynamic depth mask |
+| Depth + Normal 둘 다 필요 | **[[DN-Splatter]]** | per-pixel | sensor / mono-depth + mono-normal | depth + normal loss |
+| 일반 베이스라인 | **vanilla 3DGS** | (init augment 없음) | — | — |
+
+→ §0.5 의 "선별된 dense" thesis (양보다 분포 정합성) 가 여기서도 직결. "정제 전략"
+열이 비어있는 방법은 floater 정착지가 됨.
 
 ### 1.3 단순 기하 augmentation (학습 모델 불필요)
 
