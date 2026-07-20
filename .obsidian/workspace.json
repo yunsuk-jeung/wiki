@@ -13,12 +13,46 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "03_Research/Claude/Gaussian-Splatting-vs-MP-SfM-Pipelines.md",
+                "file": "INDEX.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Gaussian-Splatting-vs-MP-SfM-Pipelines"
+              "title": "INDEX"
+            }
+          },
+          {
+            "id": "8506ec4d29d6a9e9",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "01_Sources/Notes/2024_MASt3R-SfM_a_Fully-Integrated_Solution_for_Unconstrained_Structure-from-Motion.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "2024_MASt3R-SfM_a_Fully-Integrated_Solution_for_Unconstrained_Structure-from-Motion"
+            }
+          }
+        ]
+      },
+      {
+        "id": "fd531db89ae0c0aa",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "212262c35c895fce",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "03_Research/Claude/Gaussian-Splatting-Floater-Removal.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Gaussian-Splatting-Floater-Removal"
             }
           }
         ]
@@ -78,7 +112,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 972.5
+    "width": 629.5026054382324,
+    "collapsed": true
   },
   "right": {
     "id": "c86bd0bad2077f36",
@@ -185,20 +220,34 @@
   },
   "active": "99af6fba3f2880e2",
   "lastOpenFiles": [
-    "log.md.tmp.252965.bb067e5a197d",
-    "INDEX.md.tmp.252965.c41a91d735e9",
-    "INDEX.md.tmp.252965.c26f4a02a3dd",
-    "03_Research/Claude/MP-SfM-vs-VGGT.md.tmp.252965.e8a56ddeada4",
-    "03_Research/Claude/MP-SfM-vs-VGGT.md.tmp.252965.8f2e0e0a0688",
-    "03_Research/Claude/MP-SfM-vs-VGGT.md.tmp.252965.8959d84fe9c6",
-    "03_Research/Claude/MP-SfM-vs-VGGT.md.tmp.252965.2d53adfd7667",
-    "03_Research/Claude/MP-SfM-vs-VGGT.md.tmp.252965.b1fcbf35f234",
-    "03_Research/Claude/MP-SfM-vs-VGGT.md.tmp.252965.a07e9a2ee4d7",
-    "03_Research/Claude/MP-SfM-vs-VGGT.md.tmp.252965.c8094168e364",
-    "03_Research/Claude/MP-SfM-vs-VGGT.md.tmp.252965.96d4326a44d6",
+    "CLAUDE.md",
+    "03_Research/Claude/Gsplat-Simple-Trainer-3DGUT-Recipes.md",
+    "03_Research/Claude/Gaussian-Splatting-Densification-in-Nerfstudio.md",
+    "log.md.tmp.2644309.2fbeecd1d251",
+    "INDEX.md.tmp.2644309.1eb245cea531",
+    "03_Research/Claude/Gsplat-Simple-Trainer-3DGUT-Recipes.md.tmp.2644309.16595dec44b1",
+    "01_Sources/Notes/INDEX.md",
+    "01_Sources/Notes/2024_MASt3R-SfM_a_Fully-Integrated_Solution_for_Unconstrained_Structure-from-Motion.md",
+    "INDEX.md",
+    "03_Research/Claude/Depth-Augmented-SfM.md",
+    "log.md.tmp.2644309.bb788a6b112b",
+    "01_Sources/Notes/INDEX.md.tmp.2644309.7a23fe23b405",
+    "01_Sources/Notes/INDEX.md.tmp.2644309.00333586c6aa",
+    "01_Sources/Notes/2024_MASt3R-SfM_a_Fully-Integrated_Solution_for_Unconstrained_Structure-from-Motion.md.tmp.2644309.ebbb388549d9",
+    "01_Sources/PDFs/2024_MASt3R-SfM_a_Fully-Integrated_Solution_for_Unconstrained_Structure-from-Motion.pdf",
+    "03_Research/Claude/Gaussian-Splatting-Floater-Removal.md",
+    "log.md.tmp.2644309.6b2310613e05",
+    "INDEX.md.tmp.2644309.dddc18f5830f",
+    "01_Sources/Notes/2024_3D_Gaussian_Splatting_as_Markov_Chain_Monte_Carlo.md",
+    "3DGS-MCMC.md",
+    "02_Concepts/3DGUT.md",
+    "02_Concepts/2D Gaussian Splatting.md",
+    "02_Concepts/Gaussian Splatting Rasterizers.md",
+    "01_Sources/Notes/2026_2D-SuGaR_Surface-Aware_Gaussian_Splatting_for_Geometrically_Accurate_Mesh_Reconstruction.md",
+    "01_Sources/Notes/2026_The_Role_and_Relationship_of_Initialization_and_Densification_in_3D_Gaussian_Splatting.md",
+    "03_Research/Claude/Gaussian-Splatting-vs-MP-SfM-Pipelines.md",
     "90_Verification/MP-SfM-vs-VGGT-verification.md",
     "03_Research/Claude/MP-SfM-vs-VGGT.md",
-    "01_Sources/Notes/2026_2D-SuGaR_Surface-Aware_Gaussian_Splatting_for_Geometrically_Accurate_Mesh_Reconstruction.md",
     "01_Sources/Notes/2025_Sparse2DGS_Geometry-Prioritized_Gaussian_Splatting_for_Surface_Reconstruction_from_Sparse_Views_Wu.md",
     "90_Verification/Gaussian-Splatting-Mesh-NVS-Dense-Init-verification.md",
     "03_Research/Claude/Gaussian-Splatting-Mesh-NVS-Dense-Init.md",
@@ -206,20 +255,6 @@
     "01_Sources/Notes/2025_An_Evaluation_of_DUSt3RMASt3RVGGT_3D_Reconstruction_on_Photogrammetric_Aerial_Blocks.md",
     "01_Sources/Notes/2024_PF3plat_Pose-Free_Feed-Forward_3D_Gaussian_Splatting.md",
     "01_Sources/Notes/2025_VGGT_Visual_Geometry_Grounded_Transformer.md",
-    "01_Sources/Notes/2025_MP-SfM_Monocular_Surface_Priors_for_Robust_Structure-from-Motion.md",
-    "90_Verification/Gaussian-Splatting-vs-MP-SfM-Pipelines-verification.md",
-    "90_Verification/Gaussian-Splatting-Point-Augmentation-verification.md",
-    "90_Verification/Gaussian-Splatting-Deblurring-verification.md",
-    "02_Concepts/3D Gaussian Splatting.md",
-    "01_Sources/Notes/2025_Splat_SLAM_Globally_Optimized_RGB_only_SLAM_with_3D_Gaussians_CVPRW.md",
-    "01_Sources/Notes/2025_Self-Calibrating_Gaussian_Splatting_for_Large_Field_of_View_Reconstruction.md",
-    "01_Sources/Notes/2025_OracleGS_Grounding_Generative_Priors_for_Sparse-View_Gaussian_Splatting.md",
-    "01_Sources/Notes/2025_MS-GS_Multi-Appearance_Sparse-View_3D_Gaussian_Splatting_in_the_Wild.md",
-    "01_Sources/Notes/2025_Gaussian_Splatting_is_an_Effective_Data_Generator_for_3D_Object_Detection.md",
-    "01_Sources/Notes/2025_GeMS_Efficient_Gaussian_Splatting_for_Extreme_Motion_Blur.md",
-    "01_Sources/Notes/2025_EAP_GS_Efficient_Augmentation_of_Pointcloud_for_3D_Gaussian_Splatting_in.md",
-    "03_Research/Claude/Gaussian-Splatting-vs-MP-SfM-Pipelines.md",
-    "01_Sources/Notes/INDEX.md",
-    "01_Sources/Notes/2024_3D_Gaussian_Splatting_in_Robotics_A_Survey.md"
+    "01_Sources/Notes/2025_MP-SfM_Monocular_Surface_Priors_for_Robust_Structure-from-Motion.md"
   ]
 }

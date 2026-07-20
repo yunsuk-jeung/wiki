@@ -17,14 +17,23 @@ aliases: [gsplat, diff-gaussian-rasterization, GS rasterizer]
 
 ## Summary
 
-3DGS의 핵심은 미분 가능한 CUDA rasterizer다. 현재 사실상 두 구현체가 표준:
+3DGS의 핵심은 미분 가능한 CUDA rasterizer다. 현재 사실상 두 백엔드 + 한 모드:
 
 1. **Vanilla** — Inria의 `diff-gaussian-rasterization`. SIGGRAPH 2023 원논문 부속.
-2. **gsplat** — Nerfstudio 팀의 오픈소스 alternative.
+2. **gsplat** — Nerfstudio 팀의 오픈소스 alternative. 두 가지 모드:
+   - **Default (EWA)** — vanilla와 같은 1차 선형 projection.
+   - **3DGUT mode** — NVIDIA가 2025-04에 통합한 Unscented Transform 기반 projection.
+     광각/fisheye/rolling shutter/distorted lens 정확도 개선. `with_ut=True,
+     with_eval3d=True` 플래그로 활성화. **MCMC densifier 만 호환.** 자세히는
+     [[3DGUT]] 참조.
 
-기본 forward/backward 수학은 동일하지만 **라이선스, 기능 옵션, API 형태, 유지보수
-활성도** 가 다르다. 후속 GS 연구의 대부분이 **gsplat으로 이주 중**이라 새 프로젝트는
-기본적으로 gsplat을 선택하는 것이 합리적이다.
+→ vanilla ↔ gsplat 마이그레이션 시 EWA 모드는 1:1 대응. 3DGUT mode 활성화는 gsplat 안에서
+플래그 추가 (별도 코드베이스 마이그레이션 불필요).
+
+vanilla vs gsplat의 기본 forward/backward 수학은 동일하지만 **라이선스, 기능 옵션,
+API 형태, 유지보수 활성도** 가 다르다. 후속 GS 연구의 대부분이 **gsplat으로 이주 중**이라
+새 프로젝트는 기본적으로 gsplat을 선택하는 것이 합리적. 광각/distorted 카메라 시나리오에선
+gsplat의 3DGUT mode를 켜는 것으로 충분 — **별개 라이브러리 도입 불필요**.
 
 ---
 
@@ -150,7 +159,20 @@ gsplat은 본 위키의 여러 페이지에 정리된 trick을 **라이브러리
 
 ## 8. 기타 rasterizer (참고)
 
-위 두 개가 표준이지만 다른 갈래도 있다:
+### 8a. 3DGUT — gsplat의 mode로 통합됨 ([[3DGUT]])
+
+vanilla/gsplat default가 같은 EWA 사상이라면 **3DGUT은 EWA 자체를 Unscented Transform
+으로 대체**. 광각/fisheye/360/rolling-shutter/distorted lens 에서 정확도 크게 개선.
+원조 repo `nv-tlabs/3dgrut` 가 3DGRT (ray tracing) 까지 한 묶음. Apache 2.0.
+
+**2025-04부터 gsplat에 정식 통합** (NVIDIA 직접 협업). 별도 백엔드 도입 불필요 —
+`gsplat.rasterization(..., with_ut=True, with_eval3d=True)` 플래그 두 개로 활성화.
+단 **MCMC densifier 만 호환** (DefaultStrategy / absgrad 미지원).
+
+자세한 통합 상태 + densification 호환성 매트릭스는 [[3DGUT]] 와
+[[Gaussian-Splatting-Densification-in-Nerfstudio]] 참고.
+
+### 8b. Viewer / 경량 inference 전용
 
 - **3DGS.cpp** — CPU/CPU-GPU 하이브리드 inference 라이브러리. 학습용 아님.
 - **Brush** — Rust + WebGPU 기반, 브라우저/모바일 렌더. 학습도 가능 (실험적).
@@ -159,7 +181,7 @@ gsplat은 본 위키의 여러 페이지에 정리된 trick을 **라이브러리
 - **Taichi-GS** — Taichi 언어 기반 학습 framework, 연구/교육용.
 - **diff-surfel-rasterization** (Huang 2DGS 원본) — 2DGS 전용 vanilla 구현, 비상용.
 
-학습/연구 목적이면 vanilla 또는 gsplat 둘 중 하나, viewer만 필요하면 SuperSplat /
+학습/연구 목적이면 vanilla / gsplat / 3DGUT 중 하나, viewer만 필요하면 SuperSplat /
 gsplat.js / Brush 등을 별도로 쓰는 게 일반적 패턴.
 
 ---

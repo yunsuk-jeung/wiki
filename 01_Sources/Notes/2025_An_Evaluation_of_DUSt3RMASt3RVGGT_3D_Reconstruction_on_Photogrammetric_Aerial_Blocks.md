@@ -1,7 +1,7 @@
 ---
 type: paper-note
 pdf: ../PDFs/2025_An_Evaluation_of_DUSt3RMASt3RVGGT_3D_Reconstruction_on_Photogrammetric_Aerial_Blocks.pdf
-arxiv: ""
+arxiv: 2507.14798
 venue: 2025 (Wuhan U. / Taylor & Francis OA)
 year: 2025
 tags: [evaluation, DUSt3R, MASt3R, VGGT, photogrammetry, aerial]

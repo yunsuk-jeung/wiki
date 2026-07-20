@@ -1,7 +1,7 @@
 # Paper Notes Index
 
 Per-paper 원리 + 결과 notes.
-Total: 58 notes
+Total: 65 notes
 
 ## 2026
 
@@ -46,6 +46,8 @@ Total: 58 notes
   - Semantic mask로 anchor된 mono-depth alignment로 dense init point cloud를 만들고, 3D-warping 기반 multi-view pixel/feature loss로 sparse + multi-appearance in-the-wild 3DGS를 정규화.
 - [OracleGS: Grounding Generative Priors for Sparse-View Gaussian Splatting](2025_OracleGS_Grounding_Generative_Priors_for_Sparse-View_Gaussian_Splatting.md)
   - "Propose-and-validate" — 3D-aware diffusion(SEVA)이 합성 novel view를 propose하고, MVS 모델(VGGT)의 global-attention map을 3D-aware uncertainty oracle로 사용해 uncertainty-weighted loss로 3DGS를 최적화.
+- [Pow3R: Empowering Unconstrained 3D Reconstruction with Camera and Scene Priors](2025_Pow3R_Empowering_Unconstrained_3D_Reconstruction_with_Camera_and_Scene_Priors.md)
+  - DUSt3R가 못 쓰던 test-time prior(intrinsic/pose/sparse·dense depth)를 임의 부분집합으로 주입하는 conditioning. 단일 모델이 모든 prior 조합에서 작동(prior 없으면 ≈DUSt3R). X^{2,2} head로 single-forward relative pose(~10× 빠름), native/고해상도 sliding-window, sparse→dense depth completion. 틀린 prior는 맹신하지 않음(controllability). CVPR 2025, UCL+Naver Labs. [[DUSt3R-MASt3R-Pow3R-Comparison]] 참고.
 - [SPC-GS: Gaussian Splatting with Semantic-Prompt Consistency for Indoor Open-World Free-view Synthesis from Sparse Inputs](2025_SPC-GS_Gaussian_Splatting_with_Semantic-Prompt_Consistency_for_Indoor_Open-World_Free-view.md)
   - Video generation (MotionCtrl) 기반 dense init + SAM2 region mask semantic-prompt consistency로 indoor sparse-view에서 RGB + open-vocabulary semantic segmentation을 동시에 제공.
 - [SRSplat: Feed-Forward Super-Resolution Gaussian Splatting from Sparse Multi-View Images](2025_SRSplat_Feed-Forward_Super-Resolution_Gaussian_Splatting_from_Sparse_Multi-View_Images.md)
@@ -58,6 +60,8 @@ Total: 58 notes
   - LR view 중 close-up view 가 이미 갖고 있는 high-frequency 단서를 활용해, undersampled 영역에만 SR pseudo-label 을 선택적으로 주입함으로써 multi-view 일관성을 보존.
 - [Splat-SLAM: Globally Optimized RGB-only SLAM with 3D Gaussians (CVPRW)](2025_Splat_SLAM_Globally_Optimized_RGB_only_SLAM_with_3D_Gaussians_CVPRW.md)
   - arXiv v1과 동일한 RGB-only deformable 3DGS SLAM의 CVPRW 정식 버전 — DSPO + proxy depth + online Gaussian deformation 조합.
+- [TeTRA-VPR: A Ternary Transformer Approach for Compact Visual Place Recognition](2025_TeTRA-VPR_A_Ternary_Transformer_Approach_for_Compact_Visual_Place_Recognition.md)
+  - VPR용 DINOv2 ViT를 ternary(2-bit) weight + binary(±1) embedding으로 압축해 엣지 배포. progressive quantization 스케줄 + full-precision BoQ teacher distillation이 핵심. 모델 −69%·지연 −35%, but 야간(SVOX-Night 64.9 vs full ~97) 급락. 본 노트에 방법 상세 + 비판적 평가(ablation 부실·효율지표 모호·single-stage·venue/코드 미확정) 포함. [[Visual Place Recognition]]/[[Image Retrieval]] 연결.
 - [TrackGS: Optimizing COLMAP-Free 3D Gaussian Splatting with Global Track Constraints](2025_TrackGS_Optimizing_COLMAP-Free_3D_Gaussian_Splatting_with_Global_Track_Constraints.md)
   - Feature track 으로 만든 global 3D anchor (track Gaussian) 와 2D/3D track loss 로 카메라 intrinsics/extrinsics 와 3DGS 를 단일 end-to-end 로 jointly 최적화하는 COLMAP-free 파이프라인.
 - [VGGT: Visual Geometry Grounded Transformer](2025_VGGT_Visual_Geometry_Grounded_Transformer.md)
@@ -65,6 +69,14 @@ Total: 58 notes
 
 ## 2024
 
+- [DUSt3R: Geometric 3D Vision Made Easy](2024_DUSt3R_Geometric_3D_Vision_Made_Easy.md)
+  - calibration·pose 없이 이미지 쌍에서 pointmap(per-pixel 3D, 둘 다 첫 이미지 좌표계)을 직접 회귀하는 transformer. pointmap 하나로 depth/intrinsic/matching/pose/dense reconstruction 파생 → 고전 SfM/MVS 사슬을 feed-forward로 대체. CroCo 기반. CVPR 2024, Naver Labs+Aalto. 모든 MASt3R/Pow3R/VGGT 계보의 출발점. [[DUSt3R-MASt3R-Pow3R-Comparison]] 참고.
+- [Grounding Image Matching in 3D with MASt3R](2024_MASt3R_Grounding_Image_Matching_in_3D.md)
+  - DUSt3R + dense local feature head(d=24, InfoNCE) + metric scale로 "매칭을 3D 문제로". fast reciprocal matching(O(kWH), ~64×) + coarse-to-fine. Map-free localization VCRE AUC 2등 대비 +30%p, median trans err 36cm. DTU overall Chamfer 0.374 (DUSt3R 1.741의 ~1/4.7). ECCV 2024. [[DUSt3R-MASt3R-Pow3R-Comparison]] 참고.
+- [3D Gaussian Splatting as Markov Chain Monte Carlo](2024_3D_Gaussian_Splatting_as_Markov_Chain_Monte_Carlo.md)
+  - 3DGS optimization을 SGLD = MCMC sampling으로 재정식화. split/clone/prune을 probability-preserving relocation으로 대체하고 opacity + covariance eigenvalue L1 regularizer로 가우시안 수 자동 절감. Init에 둔감 (Random ≈ SfM init, 1× camera extent에서도 -0.08 PSNR), floater 자연 도태, [[3DGUT]] mode와 유일 호환 densifier. NeurIPS 2024.
+- [MASt3R-SfM: a Fully-Integrated Solution for Unconstrained Structure-from-Motion](2024_MASt3R-SfM_a_Fully-Integrated_Solution_for_Unconstrained_Structure-from-Motion.md)
+  - MASt3R foundation model을 retrieval + pairwise reconstruction + sparse global alignment + BA refinement 4단계로 묶어 O(N²) → O(N) 복잡도. Anchor 기반 pseudo-track으로 메모리 절감. T&T Full ATE 0.0106 Reg 100%, CO3Dv2 10-view RRA@15 88.0%. Pure rotation/symmetry 약점. Naver Labs, CC BY-NC-SA 4.0 (non-commercial). 본 노트에 핵심 기술 + Python API 사용법 + scene_graph 옵션 표 + MP-SfM 비교 포함.
 - [3D Gaussian Splatting in Robotics: A Survey](2024_3D_Gaussian_Splatting_in_Robotics_A_Survey.md)
   - 로보틱스에서의 3DGS 연구를 "Application of 3DGS"와 "Advance of 3DGS" 두 축으로 체계화한 서베이. 응용(scene understanding/interaction)과 표현 개선(adaptability/efficiency)을 분류 + 데이터셋·메트릭 정리.
 - [BAD-Gaussians: Bundle Adjusted Deblur Gaussian Splatting](2024_BAD-Gaussians_Bundle_Adjusted_Deblur_Gaussian_Splatting.md)
@@ -130,3 +142,8 @@ Total: 58 notes
   - 3D Gaussian 의 최대 주파수를 학습 view 의 Nyquist 한계로 제한하고, 2D dilation 을 2D Mip(box) filter 로 대체해 zoom-in/out 시 발생하는 dilation/erosion alias 를 제거.
 - [SparseGS: Sparse View Synthesis using 3D Gaussian Splatting](2023_SparseGS_Real-Time_360_Sparse_View_Synthesis_using_Gaussian_Splatting.md)
   - 360도 unbounded sparse-view 3DGS에서 floater와 background collapse를 해결하기 위해 새 depth rendering, diffusion SDS, depth warping, floater pruning을 결합.
+
+## 2019
+
+- [Visual-Inertial Mapping with Non-Linear Factor Recovery](2019_Visual-Inertial_Mapping_with_Non-Linear_Factor_Recovery.md)
+  - Basalt 근간(IEEE RA-L 2019). 2-layer VI 매핑: 고프레임 VIO(fixed-lag smoothing)의 marginalization prior를 Non-Linear Factor Recovery로 희소 비선형 factor(상대자세·roll-pitch)로 무손실 변환해 저프레임 키프레임 BA+loop closure에 전달. 본 노트에 수식 유도(stereographic bearing Eq7, Schur 보수 Eq14-15, 가우시안 KLD Eq18, 정보행렬 폐형해 Eq21, roll-pitch yaw-불변성) 상세 포함. [[SLAM]] 연결.

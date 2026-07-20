@@ -104,6 +104,38 @@ $s_z = 10^{-3}$ 작은 3차원을 도입해 "Relaxed 3D" surfel로 만들면 nor
 
 ---
 
+## Open-Source 구현 현황 (Track 1, 최신순)
+
+`gh` API로 직접 검증 (2026-07-06). ★ = star, license `NOASSERTION` = SPDX 미매핑 —
+GS 계열은 대개 **Inria "Gaussian-Splatting License"(연구·비상용)** 를 의미. 상용은
+**Apache-2.0** 저장소(gsplat / dn-splatter)만 안전.
+
+### 진짜 2DGS (Huang disk primitive 계열)
+
+| 논문 / 연도 | 저장소 | 라이선스 | ★ | 최근 push |
+|---|---|---|---|---|
+| [[2D-SuGaR]] (Eurographics 2026 short, arXiv:2605.00569) | ⚠️ 공개 저장소 미확인 | — | — | — |
+| [[MILo]] (SIGGRAPH Asia 2025 / TOG) | `Anttwo/MILo` | NOASSERTION(비상용) | 478 | 2026-04 |
+| [[Sparse2DGS]] (CVPR 2025) | `Wuuu3511/Sparse2DGS` | 미표기(unlicensed) | 67 | 2025-05 |
+| 2DGS 원본 (Huang, SIGGRAPH 2024) | `hbb1/2d-gaussian-splatting` | NOASSERTION(Inria 비상용) | 3222 | 2025-11 |
+| gsplat (2DGS strategy 내장 라이브러리) | `nerfstudio-project/gsplat` | **Apache-2.0** | 5325 | 상시 |
+
+### 인접 surface-GS (mesh 목적 동일하나 3D primitive 유지 — 엄밀히 2DGS 아님)
+
+| 논문 / 연도 | 저장소 | 라이선스 | ★ | 최근 push |
+|---|---|---|---|---|
+| [[RaDe-GS]] (2024, 활발) | `BaowenZ/RaDe-GS` | NOASSERTION | 686 | 2026-03 |
+| DN-Splatter + AGS-Mesh (depth/normal prior) | `maturk/dn-splatter` | **Apache-2.0** | 820 | 2025-07 |
+| [[PGSR]] (TVCG 2024) | `zju3dv/PGSR` | NOASSERTION | 1056 | 2024-12 |
+| [[GOF]] (SIGGRAPH Asia 2024 / TOG) | `autonomousvision/gaussian-opacity-fields` | NOASSERTION | 1011 | 2024-11 |
+
+**실무 선택**: 라이선스가 깨끗하고 [[3DGUT]]/fisheye 스택과 궁합 좋은 **gsplat의 2DGS
+모드**가 1순위. mesh 품질 최신 계열은 **MILo(2025)**, sparse-view는 **Sparse2DGS**.
+상용이면 **gsplat / DN-Splatter(Apache-2.0)** 로 제한. → 라이선스 배경은
+[[Gaussian Splatting Rasterizers]].
+
+---
+
 ## Track 2. Image-Domain 2D Gaussian Splatting
 
 3D와 무관. 2D 이미지 평면에서 가우시안을 splat하는 트랙.

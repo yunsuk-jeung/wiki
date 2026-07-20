@@ -27,6 +27,10 @@ aliases: [Simultaneous Localization and Mapping]
 - **Frontend**: 매 프레임 feature extraction + matching, motion estimation (PnP / ICP),
   keyframe selection
 - **Backend**: pose graph optimization, bundle adjustment, loop closure detection
+  - **Marginalization (Schur 보수) + First-Estimate Jacobians**: 창 크기 고정 위해 오래된
+    상태 제거 시 정보를 dense prior로 보존, FEJ로 관측 불가 영공간 유지. 대표:
+    [[2019_Visual-Inertial_Mapping_with_Non-Linear_Factor_Recovery|Basalt (VI Mapping with NFR)]] —
+    marginalization prior를 희소 비선형 factor로 무손실 변환(NFR)해 저프레임 전역 BA에 전달.
 
 ### Map representation
 
@@ -62,3 +66,5 @@ aliases: [Simultaneous Localization and Mapping]
 - Macario Barros et al. **A Comprehensive Survey of Visual SLAM Algorithms**,
   Robotics 2022.
 - Zhu et al. **3D Gaussian Splatting in Robotics: A Survey**, arXiv:2410.12262.
+- Usenko et al. **Visual-Inertial Mapping with Non-Linear Factor Recovery**, IEEE RA-L 2019
+  (Basalt). → [[2019_Visual-Inertial_Mapping_with_Non-Linear_Factor_Recovery|paper note]]
