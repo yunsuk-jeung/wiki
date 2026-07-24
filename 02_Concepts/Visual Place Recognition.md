@@ -192,6 +192,7 @@ retrieval 기반 이미지 페어링·loop closure에 쓸 때 특히 중요.
 ## Related Pages
 
 - [[SLAM]] · [[Gaussian-Splatting-SLAM-Loop-Closure]] — loop closure 프론트엔드로서의 VPR
+- [[HashBow-vs-DBoW2]] — BoW 기반 place recognition (학습 vocabulary vs LSH)
 - [[Depth-Augmented-SfM]] — SfM 이미지 페어링/retrieval 맥락
 - [[Omnidirectional-Fisheye-SfM-Dense-GS]] — fisheye/360 입력 시 reproject 주의
 - [[NetVLAD]] — 고전 aggregation (stub)

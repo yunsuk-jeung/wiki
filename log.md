@@ -847,3 +847,15 @@ Append-only chronological record of wiki operations.
 - 핵심 확인: FEJ = dual-state. (1) 선형화점 state_linearized 고정 + delta 누적, applyInc가 linearized 여부로 분기. (2) marginalize() 직후 setLinTrue()로 선형화점 동결. (3) linearizeMargPrior: prior Jacobian=mld.H 고정, b=H_marg·delta+b_marg (재계산 없음). (4) prior는 getStateLin(고정), 새 factor는 getState(현재) → nullspace(전역 yaw+위치 4-DoF) 보존, checkNullspace로 검증. (5) NFR의 abs_H가 FEJ-linearized prior.
 - Pages changed: updated 01_Sources/Notes/2019_Visual-Inertial_Mapping_with_Non-Linear_Factor_Recovery.md (§FEJ 구현 신설, 코드 스니펫+file:line).
 - Verification: 실제 소스 정독 기반(1차). applyInc 분기·linearizeMargPrior 주석 유도 직접 확인.
+
+## [2026-07-24] organize | Basalt SLAM/VIO 신규 3개 파일 분류·정리
+
+- Action: 루트에 방치된 미분류 노트 3개를 vault 구조에 맞게 분류. frontmatter 추가, Title Case 리네임, Related Pages 상호링크, 기존 페이지 백링크 연결.
+- Sources: 기존 내용 유지(basalt 공개 라이브러리 코드 분석). 신규 소스 없음.
+- Pages changed:
+  - `imu_preintegration_in_ba.md` → `02_Concepts/IMU Preintegration.md` (concept)
+  - `nfr_mapper.md` → `02_Concepts/NFR Mapper.md` (concept, 원논문 노트 링크)
+  - `hashbow_vs_dbow2.md` → `03_Research/Claude/HashBow-vs-DBoW2.md` (comparison)
+  - 백링크: `02_Concepts/SLAM.md`, `02_Concepts/Visual Place Recognition.md` Related Pages에 신규 3페이지 연결.
+- Verification: 미수행 (재구성/링크 작업, 신규 사실 주장 없음). status=draft 유지.
+- Notes: 3개 모두 basalt 기반 general SLAM 지식 → wiki 범위 부합. IMU Preintegration ↔ NFR Mapper ↔ HashBow 상호 연결로 SLAM 서브그래프 강화.

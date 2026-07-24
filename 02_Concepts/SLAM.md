@@ -58,6 +58,9 @@ aliases: [Simultaneous Localization and Mapping]
 
 - [[3D Gaussian Splatting]] — 신규 dense map representation
 - [[Gaussian-Splatting-Robust-Input]] — 3DGS SLAM 시스템 비교
+- [[IMU Preintegration]] — VIO 백엔드에서 IMU를 BA factor로 압축 (Basalt)
+- [[NFR Mapper]] — marginalization prior → 비선형 factor 복원 후 전역 맵 최적화 (Basalt)
+- [[HashBow-vs-DBoW2]] — loop-closure place recognition의 BoW 방식 비교
 
 ## Sources
 
